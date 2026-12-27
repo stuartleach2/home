@@ -17,7 +17,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CHECKED_ATTRS = {
     "a": ("href",),
-    "img": ("src",),
+    "img": ("src", "srcset"),
     "script": ("src",),
     "link": ("href",),
     "source": ("src", "srcset"),
@@ -52,6 +52,8 @@ class LinkParser(HTMLParser):
                 continue
             if attr == "srcset":
                 for candidate in value.split(","):
+                    if not candidate.strip():
+                        continue
                     url = candidate.strip().split()[0]
                     self.references.append((self.getpos()[0], tag, attr, url))
             else:
