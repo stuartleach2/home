@@ -1,6 +1,5 @@
-// Disabled until the owner configures a GoatCounter site code.
 (() => {
-  const code = '';
+  const code = 'stuartleachphotography';
   if (!/^[a-z0-9-]+$/.test(code) ||
       location.hostname !== 'www.stuartleachphotography.com' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
