@@ -1,5 +1,17 @@
 window.blogPosts = [
     {
+        title: "Riga: A City That Remembers",
+        url: "blogpost9.html",
+        image: "images/riga/IMG_4811.webp",
+        imageAlt: "A solitary walker beside the canal in the Riga snow",
+        excerpt: "Coffee, cake, culture, and a city with rather more stories than we bargained for.",
+        posted: "December 2026",
+        author: "Stuart Leach",
+        authorUrl: "about.html",
+        categories: ["Photography", "Travel", "Reflections"],
+        tags: ["Riga", "Latvia", "Art Nouveau", "Christmas", "Kalnciema", "Katrīna Marta Riņķe"]
+    },
+    {
         title: "Gorillaz at Manchester's Co-op Live arena",
         url: "blogpost7.html",
         image: "images/music/gorillaz/IMG_3445_SnapseedCopy.jpg",
