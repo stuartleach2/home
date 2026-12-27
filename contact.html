@@ -55,8 +55,10 @@
             z-index: 1000; /* Ensure it stays above other content */
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -81,25 +83,26 @@
                         <a class="nav-link" href="about.html">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact</a>
+                        <a aria-current="page" class="nav-link" href="contact.html">Contact</a>
                     </li>
                 </ul>
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container">
-        <h2 class="text-center">Contact Me</h2>
+        <h1 class="h2 text-center">Contact Me</h1>
         <p class="text-center mb-3">Feel free to get in touch using the form below.</p>
 
         <form id="contact-form" onsubmit="return sendEmail()">
             <div class="form-group">
                 <label for="name">Name</label>
-                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                <input type="text" class="form-control" id="name" autocomplete="name" name="name" placeholder="Your Name" required>
             </div>
             <div class="form-group">
                 <label for="email">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                <input type="email" class="form-control" id="email" autocomplete="email" name="email" placeholder="Your Email" required>
             </div>
             <div class="form-group">
                 <label for="subject">Subject</label>
@@ -113,6 +116,7 @@
         </form>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

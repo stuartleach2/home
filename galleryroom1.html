@@ -68,9 +68,11 @@
             margin: 0 auto;   /* Center align the container */
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -102,6 +104,7 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container content-container mt-5 pt-5"> 
         <!-- div class="row mt-4" -->
@@ -109,7 +112,7 @@
                 <div class="card">
                     <div class="card-body">
                         <p class="text-muted mb-2"><a href="gallery.html" class="custom-link">Gallery</a></p>
-                        <h2 class="mb-2">Southwold Harbour B&W</h2>
+                        <h1 class="h2 mb-2">Southwold Harbour B&W</h1>
                         <p>During our trip to Southwold harbour, I tried to capture the aged, weathered beauty of the boats and huts in black and white but gave in to a little colour in the edit. Feeling uninspired, I have been leaving the camera in the boot of the car lately, using instead my iPhone 14 (hence the grain) and Snapseed, which is a great little app. After exploring and photographing, we enjoyed a delightful lunch of lobster roll and mussels at <a href="https://www.lerocsouthwold.com/" target="_blank">Le Roc restaurant</a>.</p>
                     </div>
                 </div>
@@ -118,28 +121,29 @@
         <div class="text-container mb-4">
             <!-- Author and Date Section -->
                 <div class="d-flex justify-content-left align-items-left mt-4 mb-4">
-                    <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="rounded-circle mr-3" style="width: 60px; height: 60px;">
+                    <img src="images/misc/Snapseed.jpeg" alt="" class="rounded-circle mr-3" style="width: 60px; height: 60px;" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="60px" width="1464" height="1464" loading="eager" decoding="async">
                     <div class="text-left">
-                        <h6 class="mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></h6>
+                        <div class="h6 mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></div>
                         <p class="text-muted mb-0">Aug 23, 2024 &middot; 2 min read</p>
                     </div>
                 </div>
         </div>
         <div class="gallery">
-            <img src="images/boats/Boats2.jpg" alt="Boats Image 2" class="img-fluid wide-image">
+            <img src="images/boats/Boats2.jpg" alt="A moored sailing boat against a dark timber shed at Southwold Harbour" class="img-fluid wide-image" srcset="images/responsive/boats-boats2-800.webp 800w, images/responsive/boats-boats2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="1991" height="1991" loading="eager" decoding="async">
             <div class="narrow-images">
-                <img src="images/boats/Boats1.jpg" alt="Boats Image 1" class="img-fluid">
-                <img src="images/boats/Boats3.jpg" alt="Boats Image 3" class="img-fluid">
-                <img src="images/boats/Boats4.jpg" alt="Boats Image 4" class="img-fluid">
-                <img src="images/boats/Boats5.jpg" alt="Boats Image 5" class="img-fluid">
-                <img src="images/boats/Boats6.jpg" alt="Boats Image 6" class="img-fluid">
-                <img src="images/boats/Boats7.jpg" alt="Boats Image 7" class="img-fluid">
-                <img src="images/boats/Boats8.jpg" alt="Boats Image 8" class="img-fluid">
-                <img src="images/boats/Boats9.jpg" alt="Boats Image 9" class="img-fluid">
+                <img src="images/boats/Boats1.jpg" alt="A small rowing boat drawn up beside a larger hull and a wooden shed" class="img-fluid" srcset="images/responsive/boats-boats1-800.webp 800w, images/responsive/boats-boats1-961.webp 961w" sizes="(max-width: 840px) 94vw, 800px" width="961" height="961" loading="lazy" decoding="async">
+                <img src="images/boats/Boats3.jpg" alt="Weathered planks and peeling paint on the high bow of a fishing boat" class="img-fluid" srcset="images/responsive/boats-boats3-800.webp 800w, images/responsive/boats-boats3-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
+                <img src="images/boats/Boats4.jpg" alt="A white clinker-built boat beneath the steep roof of a harbour shed" class="img-fluid" srcset="images/responsive/boats-boats4-800.webp 800w, images/responsive/boats-boats4-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
+                <img src="images/boats/Boats5.jpg" alt="A blue door stands out among black huts behind a beached dinghy" class="img-fluid" srcset="images/responsive/boats-boats5-800.webp 800w, images/responsive/boats-boats5-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2354" height="2354" loading="lazy" decoding="async">
+                <img src="images/boats/Boats6.jpg" alt="Blue doors on a two-storey black timber hut against a cloudy sky" class="img-fluid" srcset="images/responsive/boats-boats6-800.webp 800w, images/responsive/boats-boats6-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2628" height="2629" loading="lazy" decoding="async">
+                <img src="images/boats/Boats7.jpg" alt="Two white bows in front of dark huts with blue doors" class="img-fluid" srcset="images/responsive/boats-boats7-800.webp 800w, images/responsive/boats-boats7-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2497" height="2498" loading="lazy" decoding="async">
+                <img src="images/boats/Boats8.jpg" alt="A dark fishing boat leaning towards the quay at low tide" class="img-fluid" srcset="images/responsive/boats-boats8-800.webp 800w, images/responsive/boats-boats8-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2316" height="2317" loading="lazy" decoding="async">
+                <img src="images/boats/Boats9.jpg" alt="Blue trim along a white wooden bow raised above the ground" class="img-fluid" srcset="images/responsive/boats-boats9-800.webp 800w, images/responsive/boats-boats9-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2573" height="2573" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

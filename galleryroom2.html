@@ -68,9 +68,11 @@
             margin: 0 auto;   /* Center align the container */
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -102,6 +104,7 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container content-container mt-5 pt-5"> 
         <!-- div class="row mt-4" -->
@@ -109,7 +112,7 @@
                 <div class="card">
                     <div class="card-body">
                         <p class="text-muted mb-2"><a href="gallery.html" class="custom-link">Gallery</a></p>
-                        <h2 class="mb-2">Suffolk Coast</h2>
+                        <h1 class="h2 mb-2">Suffolk Coast</h1>
                         <p>I like using the 'Long Exposure' option on 'Live' photos with my iPhone 14 to create the effect of silky flowing water, without the need for a camera, filters and tripod. Although it can be tricky to keep still long enough for the perfect shot, and it might crop in strange places, the results are worth it. If you're interested <a href="https://support.apple.com/en-us/HT207310" target="_blank">check out this useful guide</a>.</p> 
                     </div>
                 </div>
@@ -118,37 +121,38 @@
         <div class="text-container mb-4">
             <!-- Author and Date Section -->
                 <div class="d-flex justify-content-left align-items-left mt-4 mb-4">
-                    <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="rounded-circle mr-3" style="width: 60px; height: 60px;">
+                    <img src="images/misc/Snapseed.jpeg" alt="" class="rounded-circle mr-3" style="width: 60px; height: 60px;" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="60px" width="1464" height="1464" loading="eager" decoding="async">
                     <div class="text-left">
-                        <h6 class="mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></h6>
+                        <div class="h6 mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></div>
                         <p class="text-muted mb-0">Aug 24, 2024 &middot; 2 min read</p>
                     </div>
                 </div>
         </div>
         <div class="gallery">
-            <img src="images/suffolk/Suffolk1.jpg" alt="Suffolk Image 1" class="img-fluid wide-image">
+            <img src="images/suffolk/Suffolk1.jpg" alt="A breaking wave spreads over sand beneath a blue Suffolk sky" class="img-fluid wide-image" srcset="images/responsive/suffolk-suffolk1-800.webp 800w, images/responsive/suffolk-suffolk1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2536" height="2537" loading="eager" decoding="async">
             <p>For the other images, I lazily used the "Bright" Look in <a href="https://apps.apple.com/us/app/snapseed/id439438619" target="_blank">Snapseed</a> to enhance strong colors, but reversed the vignette to make the image more realistic and give a semblance of a unique touch.</p>
             <div class="narrow-images">
-                <img src="images/suffolk/Suffolk2.jpg" alt="Suffolk Image 2" class="img-fluid">
+                <img src="images/suffolk/Suffolk2.jpg" alt="A red fishing boat hauled up beside a blue harbour building" class="img-fluid" srcset="images/responsive/suffolk-suffolk2-800.webp 800w, images/responsive/suffolk-suffolk2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2490" height="2491" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>The rusting and weathering of old boats in Southwold Harbour creates rich, earthy tones and intricate lines that add character and depth to the images.</small></p>
-                <img src="images/suffolk/Suffolk3.jpg" alt="Suffolk Image 3" class="img-fluid">
-                <img src="images/suffolk/Suffolk4.jpg" alt="Suffolk Image 4" class="img-fluid">
-                <img src="images/suffolk/Suffolk5.jpg" alt="Suffolk Image 5" class="img-fluid">
-                <img src="images/suffolk/Suffolk6.jpg" alt="Suffolk Image 6" class="img-fluid">
-                <img src="images/suffolk/Suffolk7.jpg" alt="Suffolk Image 7" class="img-fluid">
-                <img src="images/suffolk/Suffolk8.jpg" alt="Suffolk Image 8" class="img-fluid">
-                <img src="images/suffolk/Suffolk9.jpg" alt="Suffolk Image 9" class="img-fluid">
-                <img src="images/suffolk/Suffolk10.jpg" alt="Suffolk Image 10" class="img-fluid">
+                <img src="images/suffolk/Suffolk3.jpg" alt="A dark blue boat listing in the shallow water of the harbour" class="img-fluid" srcset="images/responsive/suffolk-suffolk3-800.webp 800w, images/responsive/suffolk-suffolk3-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2397" height="2397" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk4.jpg" alt="Rust-coloured supports below a white boat with blue trim" class="img-fluid" srcset="images/responsive/suffolk-suffolk4-800.webp 800w, images/responsive/suffolk-suffolk4-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2573" height="2573" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk5.jpg" alt="Two white rowing boats on shingle in front of black timber huts" class="img-fluid" srcset="images/responsive/suffolk-suffolk5-800.webp 800w, images/responsive/suffolk-suffolk5-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2523" height="2523" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk6.jpg" alt="Weathered two-storey timber shed with blue doors beside the water" class="img-fluid" srcset="images/responsive/suffolk-suffolk6-800.webp 800w, images/responsive/suffolk-suffolk6-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2628" height="2629" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk7.jpg" alt="A small dinghy on grass in front of a row of harbour huts" class="img-fluid" srcset="images/responsive/suffolk-suffolk7-800.webp 800w, images/responsive/suffolk-suffolk7-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2354" height="2354" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk8.jpg" alt="White wooden boat resting beside a dark gabled shed" class="img-fluid" srcset="images/responsive/suffolk-suffolk8-800.webp 800w, images/responsive/suffolk-suffolk8-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk9.jpg" alt="A sailing boat on grass, its mast rising above a harbour shed" class="img-fluid" srcset="images/responsive/suffolk-suffolk9-800.webp 800w, images/responsive/suffolk-suffolk9-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="1991" height="1991" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk10.jpg" alt="A fishing boat seen over tall golden reeds" class="img-fluid" srcset="images/responsive/suffolk-suffolk10-800.webp 800w, images/responsive/suffolk-suffolk10-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2351" height="2351" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Aldeburgh Beach, using the "Morning" look in Snapseed to try and make something arty out of essentially a blurred image. I blame the seagulls for not keeping still enough.</small></p>
-                <img src="images/suffolk/Suffolk11.jpg" alt="Suffolk Image 11" class="img-fluid">
-                <img src="images/suffolk/Suffolk12.jpg" alt="Suffolk Image 12" class="img-fluid">
+                <img src="images/suffolk/Suffolk11.jpg" alt="A dark hut beside the beach with the sea beyond" class="img-fluid" srcset="images/responsive/suffolk-suffolk11-800.webp 800w, images/responsive/suffolk-suffolk11-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
+                <img src="images/suffolk/Suffolk12.jpg" alt="Reeds lining a stretch of water beneath banks of cloud" class="img-fluid" srcset="images/responsive/suffolk-suffolk12-800.webp 800w, images/responsive/suffolk-suffolk12-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2523" height="1892" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>View of the River Alde from Snape Maltings.</small></p>
-                <img src="images/suffolk/Suffolk14.jpg" alt="Suffolk Image 14" class="img-fluid">
+                <img src="images/suffolk/Suffolk14.jpg" alt="A golden field framed by a green hedge and distant trees" class="img-fluid" srcset="images/responsive/suffolk-suffolk14-800.webp 800w, images/responsive/suffolk-suffolk14-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Finally, the view from our cottage in the grounds of The Old Rectory at Flixton, not great quality thanks to the excessive zoom and crop.</small></p>
             </div>
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

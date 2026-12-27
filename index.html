@@ -31,12 +31,14 @@
   <link rel="stylesheet" href="dist/css/styles.css" />
 
   <style>
+    :root { --blueprint: url('images/responsive/blueprint-1254.webp'); }
+    @media (max-width: 600px) { :root { --blueprint: url('images/responsive/blueprint-800.webp'); } }
     html { scroll-behavior: smooth; }
 
     body {
       background:
         /* url('images/waterfalls/Scale Haw Force 3.jpg') no-repeat center center fixed; */
-        url('images/waterfalls/ChatGPT Image Jun 19, 2026, 07_30_00 PM.png') no-repeat center center fixed;
+        var(--blueprint) no-repeat center center fixed;
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
@@ -49,7 +51,7 @@
       position: relative;
       overflow: hidden;
       background:
-        url('images/waterfalls/ChatGPT Image Jun 19, 2026, 07_30_00 PM.png') no-repeat center center fixed;
+        var(--blueprint) no-repeat center center fixed;
       background-size: cover;
       background-position: center center;
     }
@@ -85,7 +87,7 @@
 
     .nav-link { font-size: 1rem; }
 
-    h2, p, h4, .lead {
+    h2, p, h3, .lead {
       color: #ffffff;
       text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
     }
@@ -192,7 +194,7 @@
         inset: 0;
         background-image:
           linear-gradient(rgba(82, 112, 132, 0.18), rgba(82, 112, 132, 0.18)),
-          url('images/waterfalls/ChatGPT Image Jun 19, 2026, 07_30_00 PM.png');
+          var(--blueprint);
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat;
@@ -239,7 +241,7 @@
 
       main h2,
       main p,
-      main h4,
+      main h3,
       main .lead {
         color: #1d2d38;
         text-shadow: none;
@@ -255,9 +257,9 @@
         margin-bottom: 18px;
       }
 
-      .feature-card h4,
+      .feature-card h3,
       .feature-card p,
-      .story-card h4,
+      .story-card h3,
       .story-card p,
       .story-card a,
       .about-site h2,
@@ -286,17 +288,20 @@
       text-decoration: none;
     }
   </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
+  <noscript><style>[data-aos] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
 <body>
+  <a class="skip-link" href="#start">Skip to main content</a>
   <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
     <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ml-auto">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a aria-current="page" class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="tech.html">Learning</a></li>
@@ -327,7 +332,7 @@
     </span>
   </section>
 
-  <main id="start">
+  <main tabindex="-1" id="start">
     <!-- Featured Work -->
     <section id="featured-work" class="container section-pad">
       <div class="text-center mb-4" data-aos="fade-up">
@@ -338,27 +343,27 @@
       <div class="row">
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
           <a class="feature-card" href="galleryroom3.html" aria-label="View Waterfalls gallery">
-            <img loading="lazy" src="images/waterfalls/Scale Haw Force 4a.jpg" alt="Scale Haw Force waterfall" />
+            <img loading="lazy" src="images/waterfalls/Scale Haw Force 4a.jpg" alt="Water cascading over the wooded ledge at Scale Haw Force" srcset="images/responsive/waterfalls-scale-haw-force-4a-800.webp 800w, images/responsive/waterfalls-scale-haw-force-4a-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="1618" height="1618" decoding="async">
             <div class="feature-card__body">
-              <h4>Waterfalls</h4>
+              <h3 class="h4">Waterfalls</h3>
               <p>Yorkshire Dales falls, woodland paths and the pull of moving water.</p>
             </div>
           </a>
         </div>
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
           <a class="feature-card" href="galleryroom5.html" aria-label="View Aurora gallery">
-            <img loading="lazy" src="images/aurora/nikon/DSC_0076-Edit.jpg" alt="Northern lights over Akaslompolo" />
+            <img loading="lazy" src="images/aurora/nikon/DSC_0076-Edit.jpg" alt="Green ribbons of aurora curling over the snowy treeline" srcset="images/responsive/aurora-nikon-dsc-0076-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0076-edit-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="2048" height="1152" decoding="async">
             <div class="feature-card__body">
-              <h4>Aurora</h4>
+              <h3 class="h4">Aurora</h3>
               <p>Cold nights, patient exposures, and the northern sky doing impossible things.</p>
             </div>
           </a>
         </div>
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
           <a class="feature-card" href="galleryroom4.html" aria-label="View Landscapes and Travel gallery">
-            <img loading="lazy" src="images/kefalonianconversations/taverna_color.jpg" alt="Kefalonian taverna table in colour" />
+            <img loading="lazy" src="images/kefalonianconversations/taverna_color.jpg" alt="Two people seated outside a blue-fronted taverna in Kefalonia" srcset="images/responsive/kefalonianconversations-taverna-color-800.webp 800w, images/kefalonianconversations/taverna_color.jpg 1008w" sizes="(max-width: 767px) 94vw, 360px" width="1008" height="1344" decoding="async">
             <div class="feature-card__body">
-              <h4>Landscapes / Travel</h4>
+              <h3 class="h4">Landscapes / Travel</h3>
               <p>Kefalonian details, travel memories, and quiet scenes found along the way.</p>
             </div>
           </a>
@@ -376,10 +381,10 @@
       <div class="row">
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
           <article class="story-card h-100">
-            <img loading="lazy" src="images/music/Spike Island.jpeg" alt="Original ticket for Spike Island, 27 May 1990" />
+            <img loading="lazy" src="images/music/Spike Island.jpeg" alt="Ticket for the Stone Roses at Spike Island, 27 May 1990" srcset="images/responsive/music-spike-island-800.webp 800w, images/responsive/music-spike-island-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="1628" height="1110" decoding="async">
             <div class="story-card__body">
               <p class="story-card__meta">June 2026 · Music / Reflections</p>
-              <h4>Following the Wires Backwards</h4>
+              <h3 class="h4">Following the Wires Backwards</h3>
               <p>Tracing the connections between music, memory and Manchester.</p>
               <a href="blogpost6.html">Read the story <span aria-hidden="true">→</span></a>
             </div>
@@ -387,10 +392,10 @@
         </div>
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
           <article class="story-card h-100">
-            <img loading="lazy" src="images/kefalonianconversations/taverna_color.jpg" alt="Kefalonian Conversations taverna image" />
+            <img loading="lazy" src="images/kefalonianconversations/taverna_color.jpg" alt="Two people seated outside a blue-fronted taverna in Kefalonia" srcset="images/responsive/kefalonianconversations-taverna-color-800.webp 800w, images/kefalonianconversations/taverna_color.jpg 1008w" sizes="(max-width: 767px) 94vw, 360px" width="1008" height="1344" decoding="async">
             <div class="story-card__body">
               <p class="story-card__meta">June 2025 · Photography / Travel</p>
-              <h4>Kefalonian Conversations</h4>
+              <h3 class="h4">Kefalonian Conversations</h3>
               <p>Colour and monochrome image pairs from familiar Kefalonian corners.</p>
               <a href="galleryroom4.html">View the set <span aria-hidden="true">→</span></a>
             </div>
@@ -398,10 +403,10 @@
         </div>
         <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
           <article class="story-card h-100">
-            <img loading="lazy" src="images/aurora/IMG_3294.jpeg" alt="Lapland aurora photographed on iPhone" />
+            <img loading="lazy" src="images/aurora/IMG_3294.jpeg" alt="Bands of green aurora over a snowy clearing in Finnish Lapland" srcset="images/responsive/aurora-img-3294-800.webp 800w, images/responsive/aurora-img-3294-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="3696" height="2772" decoding="async">
             <div class="story-card__body">
               <p class="story-card__meta">February 2026 · Photography / Travel</p>
-              <h4>Lapland Aurora (Akaslompolo)</h4>
+              <h3 class="h4">Lapland Aurora (Akaslompolo)</h3>
               <p>Waiting in the snow while the sky moved quietly above us.</p>
               <a href="blogpost4.html">Read the story <span aria-hidden="true">→</span></a>
             </div>
@@ -434,7 +439,7 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
   <script>
-    AOS.init({
+    if (window.AOS) AOS.init({
       duration: 800,
       once: true
     });

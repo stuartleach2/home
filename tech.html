@@ -227,9 +227,11 @@
       .hero-content p{ font-size: 1.03rem; }
     }
   </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -243,7 +245,7 @@
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-        <li class="nav-item active"><a class="nav-link" href="tech.html">Learning</a></li>
+        <li class="nav-item active"><a aria-current="page" class="nav-link" href="tech.html">Learning</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
@@ -261,7 +263,7 @@
     </section>
   </div>
 
-  <main class="container my-5">
+  <main id="main-content" tabindex="-1" class="container my-5">
     <section class="row mb-5">
       <div class="col-lg-9 mx-auto text-center">
         <h2 class="h4 font-weight-bold mb-3">Things I’m learning and sharing</h2>

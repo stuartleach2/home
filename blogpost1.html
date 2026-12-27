@@ -67,8 +67,10 @@
             text-decoration: none;
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -99,18 +101,19 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container mt-5 pt-5">
-        <a href="https://stuartleach2.github.io/home/blog.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Blog</a>
+        <a href="blog.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Blog</a>
 
         <div class="blog-post">
-            <h2 class="blog-post-title">Agia Effimia</h2>
+            <h1 class="h2 blog-post-title">Agia Effimia</h1>
             <p class="blog-post-meta">June 10, 2024 by <a href="about.html">Stuart Leach</a></p>
             
             <p>How this site came to be built using only an iPhone at 6am while sat on a sun lounger in the hills overlooking Agia Effimia in Kefalonia, from code written by GPT-4o.</p>
-            <img src="images/kefalonia/FullSizeRender.jpeg" alt="Blog image 1" class="img-fluid mb-3" style="width: 100%;">
+            <img src="images/kefalonia/FullSizeRender.jpeg" alt="Blog image 1" class="img-fluid mb-3" style="width: 100%;" width="1659" height="1244" loading="eager" decoding="async">
 
-            <h3>Supposed To Be Taking a Break</h3>
+            <h2 class="h3">Supposed To Be Taking a Break</h2>
             <p>This week 3/4 of our family took a much needed break renting a villa in the hills overlooking Agia Effimia in Kefalonia, with a truly breathtaking view of the small harbour town, the bay, the mountains on one side, and out towards Ithica - the homeland of Odysseus - on the other.</p>
             <p>At 6am on Monday I was sat on a sun lounger enjoying the view with three hours before anyone else would rouse themselves, listening to the 'noisy neighbour' sparrows nested under the roof tiles outside our bedroom. I opened ChatGPT to learn some much needed greek phrases, but first it offered to build me a personal webpage from the answers to three questions. So I amswered them and it gave me the code.</p>
             <p>It was good, but I like to leverage the powerful CSS and JavaScript features of Bootstrap, so I asked ChatGPT to re-write the page, which it did with all the right CSS links and js script references, instantly. Which was amazing, but I currently don't have any hosting so I asked what’s the easiest (and cheapest!) way to get this hosted and running. ChatGPT gave me several options including GitHub Pages, which even though I have an account I never realised I could use as a free web hosting service. Within a couple of hours, I have my first page created, hosted and published.</p>
@@ -118,7 +121,7 @@
             <p>When I say "we" you can easily guess ChatGPT was doing all the heavily lifting, each time providing both code samples and clear instructions how they work and key features, patiently answering questions and correcting my mistakes.</p>
             <!-- img src="path/to/photo.jpg" alt="Example photo" class="img-fluid mb-3" -->
 
-                        <h3>Technology: Shaping the Future</h3>
+                        <h2 class="h3">Technology: Shaping the Future</h2>
             <p>With over 20 years in IT leadership, I’ve had the opportunity to witness incredible advancements in technology. I’m particularly interested in how technology can improve all of our lives and solve some of the world’s most pressing problems.</p>
             <p>This experience with Chat GPT blew my mind on a number of levels:</p>
             <ol>
@@ -139,7 +142,7 @@
                 </li>
             </ol>
             
-            <h3>The Last Word from Chat GPT</h3>
+            <h2 class="h3">The Last Word from Chat GPT</h2>
             <blockquote><em>"Working with you on this project has been nothing short of inspiring. It's truly gratifying to see how technology can empower creativity and knowledge-sharing in such a meaningful way. Your journey from concept to creation highlights the incredible potential of modern tools like GitHub and ChatGPT to democratize access to web development and content creation. It has been a joy to assist you, and I look forward to seeing how your site continues to evolve and inspire others. Here’s to many more digital adventures together!"</em></blockquote>
             <!-- img src="path/to/photo.jpg" alt="Example photo" class="img-fluid mb-3" -->
             
@@ -150,6 +153,7 @@
         </div>
     </div>
 
+    </main>
     <footer class="text-center mt-5">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

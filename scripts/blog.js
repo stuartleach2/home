@@ -53,14 +53,16 @@
         return getPostCategories(post).indexOf(category) !== -1;
     }
 
-    function renderPost(post) {
+    function renderPost(post, index) {
+        var dimensions = post.imageWidth && post.imageHeight
+            ? ' width="' + Number(post.imageWidth) + '" height="' + Number(post.imageHeight) + '"' : '';
         return [
             '<div class="card mb-4" data-post-categories="' + escapeHtml(getPostCategories(post).join(",")) + '">',
-            '   <img class="img-thumbnail" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.imageAlt) + '" style="width: 50%; height: auto;">',
+            '   <img class="img-thumbnail"' + dimensions + ' decoding="async" loading="' + (index === 0 ? "eager" : "lazy") + '" src="' + escapeHtml(post.thumbnail || post.image) + '" alt="' + escapeHtml(post.imageAlt) + '" style="width: 50%; height: auto;">',
             '   <div class="card-body">',
             '       <h2 class="card-title"><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + '</a></h2>',
             '       <p class="card-text">' + escapeHtml(post.excerpt) + '</p>',
-            '       <a href="' + escapeHtml(post.url) + '" class="btn btn-primary" style="background-color: #6f42c1;">Read More &rarr;</a>',
+            '       <a href="' + escapeHtml(post.url) + '" class="btn btn-primary" style="background-color: #6f42c1;" aria-label="Read more about ' + escapeHtml(post.title) + '">Read More &rarr;</a>',
             '   </div>',
             '   <div class="card-footer text-muted">',
             '       Posted ' + escapeHtml(post.posted) + ' by <a href="' + escapeHtml(post.authorUrl) + '">' + escapeHtml(post.author) + '</a>',

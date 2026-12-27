@@ -62,8 +62,10 @@
             }
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -79,7 +81,7 @@
                         <a class="nav-link" href="gallery.html">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="blog.html">Blog</a>
+                        <a aria-current="page" class="nav-link" href="blog.html">Blog</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="tech.html">Learning</a>
@@ -94,14 +96,15 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container">
-        <h2 class="text-center mb-4">Blog</h2>
+        <h1 class="h2 text-center mb-4">Blog</h1>
         <!-- Blog Posts -->
         <div class="row">
             <div class="col-md-8">
 
-                <p id="blog-active-filter" class="text-muted">Showing all posts</p>
+                <p id="blog-active-filter" role="status" class="text-muted">Showing all posts</p>
                 <div id="blog-posts"><ul>
                     <li><a href="blogpost9.html">Riga: A City That Remembers</a></li>
                     <li><a href="blogpost7.html">Gorillaz at Manchester's Co-op Live arena</a></li>
@@ -113,7 +116,7 @@
                     <li><a href="blogpost2.html">A Lovecraftian Holiday: Exploring Suffolk's Spooky Side</a></li>
                     <li><a href="blogpost1.html">My First Blog Post - Stuart Leach</a></li>
                 </ul></div>
-                <div id="blog-empty-state" class="card mb-4" style="display: none;">
+                <div id="blog-empty-state" role="status" class="card mb-4" style="display: none;">
                     <div class="card-body">
                         No blog posts match your filters.
                     </div>
@@ -125,7 +128,7 @@
                 <div class="blog-sidebar">
                     <!-- Search Widget -->
                     <div class="card my-4">
-                        <h5 class="card-header">Search</h5>
+                        <h2 class="h5 card-header">Search</h2>
                         <div class="card-body">
                             <div class="input-group">
                                 <input id="blog-search" type="text" class="form-control" placeholder="Search for..." aria-label="Search blog posts">
@@ -138,7 +141,7 @@
 
                     <!-- Categories Widget -->
                     <div class="card my-4">
-                        <h5 class="card-header">Categories</h5>
+                        <h2 class="h5 card-header">Categories</h2>
                         <div class="card-body">
                             <ul class="list-unstyled mb-3">
                                 <li>
@@ -181,7 +184,7 @@
 
                     <!-- Side Widget -->
                     <div class="card my-4">
-                        <h5 class="card-header">Coming Soon</h5>
+                        <h2 class="h5 card-header">Coming Soon</h2>
                         <div class="card-body">
                             As soon as I have anything interesting to say, you will be the first to know. Until then, enjoy the rest of my website!
                         </div>
@@ -191,6 +194,7 @@
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

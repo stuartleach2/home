@@ -198,9 +198,11 @@
       .below-hero{ margin-top: -22px; }
     }
   </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
@@ -216,7 +218,7 @@
         <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="tech.html">Learning</a></li>
-        <li class="nav-item active"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item active"><a aria-current="page" class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -250,7 +252,7 @@
   <!-- PROFILE + META (moved out of hero to avoid collision on mobile) -->
   <div class="below-hero">
     <div class="container text-center">
-      <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="profile-img" />
+      <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach in glasses beneath a café awning" class="profile-img" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="120px" width="1464" height="1464" loading="eager" decoding="async">
 
       <div class="meta-row">
         <span class="meta-pill"><i class="bi bi-geo-alt"></i>North Yorkshire</span>
@@ -261,7 +263,7 @@
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="container mt-4">
+  <main id="main-content" tabindex="-1" class="container mt-4">
     <div class="row">
       <div class="col-lg-9 mx-auto">
 
@@ -299,7 +301,7 @@
                   If you’re curious about the work side, it’s on LinkedIn — but this site is mainly about light and weather.
                 </p>
                 <p class="mb-0">
-                  <a href="http://linkedin.com/in/stuart-leach-86b37b9" target="_blank" rel="noopener">
+                  <a href="https://www.linkedin.com/in/stuart-leach-86b37b9" target="_blank" rel="noopener">
                     <i class="bi bi-linkedin"></i> LinkedIn profile
                   </a>
                 </p>
