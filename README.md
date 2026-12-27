@@ -84,3 +84,44 @@ Blog posts currently use a hybrid static approach:
 - Each `blogpost*.html` file is a standalone static post page.
 
 When adding or changing a post, update both the individual `blogpost*.html` page and the corresponding entry in `scripts/blog-posts.js` so the blog index stays in sync.
+
+## Publishing a photographic essay
+
+Say “let’s do what we did with Riga” and share the story and photographs. The agent follows AGENTS.md.
+
+Use a clean branch from main, Python 3.10+ and Node.js. Keep the virtual environment and private draft folder outside the checkout. Install dependencies with `python -m pip install pillow lxml`. Put draft.json beside the source photographs. Export originals in sRGB as JPEG or PNG first if needed.
+
+~~~json
+{
+  "slug": "example-walk",
+  "published": "2026-12-27",
+  "title": "A walk in the snow",
+  "excerpt": "The line that opens the story and appears on the blog card.",
+  "description": "A short summary for search results and social previews.",
+  "categories": ["Photography", "Reflections"],
+  "tags": ["snow", "winter"],
+  "blocks": [
+    {"photos": [{"file": "cover.jpg", "alt": "Footprints crossing a snow-covered field"}]},
+    "The first paragraph.",
+    {"heading": "The way home"},
+    {"photos": [
+      {"file": "gate.jpg", "alt": "Frost on a wooden gate"},
+      {"file": "lane.jpg", "alt": "A lane winding between white hedges"}
+    ], "caption": "On the way home."}
+  ]
+}
+~~~
+
+Choose categories from blog.html. Use a fresh lowercase slug and the actual publication date. The first photograph supplies the cover and sharing image. Each string becomes a paragraph. Text is escaped. Add links or special formatting in the resulting HTML before review.
+
+~~~sh
+python scripts/publish.py ../private/draft.json
+python scripts/publish.py ../private/draft.json --write
+python scripts/audit-links.py
+python scripts/check-publishing.py
+git status --short
+~~~
+
+The first command lists the proposed files without changing the site. The second creates the next numbered article, WebP derivatives and updates the catalogue, HTML fallback and sitemap. Edit existing articles directly. The generator refuses an existing image directory. Never commit the private draft or the temporary test site.
+
+The browser check uses local Bootstrap CSS and Chromium at 375 and 1280 pixels with external requests blocked. See the publishing workflow for installation and the optional `--browser` argument. Check the live mobile menu and social card separately.
