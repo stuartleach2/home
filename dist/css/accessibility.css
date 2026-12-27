@@ -1,0 +1,21 @@
+/* Keep keyboard focus visible below the fixed navigation. */
+html { scroll-padding-top: 5rem; }
+a.skip-link {
+  position: fixed; top: .5rem; left: .5rem; z-index: 9999;
+  padding: .7rem 1rem; color: white; background: #452083;
+  border-radius: .25rem; transform: translateY(-160%);
+}
+a.skip-link:focus { transform: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #211039 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white !important;
+}
+.navbar-dark .navbar-nav .nav-link { color: #fff; }
+.nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+main img.img-fluid, main img.blog-img { max-width: 100%; height: auto; }
+main { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  [data-aos], .bouncing-chevron { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
+}

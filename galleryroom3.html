@@ -68,9 +68,11 @@
             margin: 0 auto;   /* Center align the container */
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -102,6 +104,7 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container content-container mt-5 pt-5"> 
         <!-- div class="row mt-4" -->
@@ -109,7 +112,7 @@
                 <div class="card">
                     <div class="card-body">
                         <p class="text-muted mb-2"><a href="gallery.html" class="custom-link">Gallery</a></p>
-                        <h2 class="mb-2">Yorkshire Dales Waterfalls</h2>
+                        <h1 class="h2 mb-2">Yorkshire Dales Waterfalls</h1>
                         <p>I had a phase of travelling around the Yorkshire Dales looking for waterfalls to photograph with my Nikon D3500 and tripod. There is a handy pocket guide <a href="https://shop.ordnancesurvey.co.uk/walks-to-waterfalls-top-10-walks-yorkshire-dales/" target="_blank">Walks to the Best Waterfalls in the Yorkshire Dales</a> by Neil Coates. I also found a helpful <a href="https://www.linkedin.com/learning/landscape-photography-waterfalls/introduction-to-shooting-a-waterfall?u=26214666" target="_blank">introduction to shooting waterfalls</a> by Justin Reznick on Linkedin Learning.</p> 
                     </div>
                 </div>
@@ -118,42 +121,43 @@
         <div class="text-container mb-4">
             <!-- Author and Date Section -->
                 <div class="d-flex justify-content-left align-items-left mt-4 mb-4">
-                    <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="rounded-circle mr-3" style="width: 60px; height: 60px;">
+                    <img src="images/misc/Snapseed.jpeg" alt="" class="rounded-circle mr-3" style="width: 60px; height: 60px;" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="60px" width="1464" height="1464" loading="eager" decoding="async">
                     <div class="text-left">
-                        <h6 class="mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></h6>
+                        <div class="h6 mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></div>
                         <p class="text-muted mb-0">Aug 24, 2024 &middot; 5 min read</p>
                     </div>
                 </div>
         </div>
         <div class="gallery">
             <div class="narrow-images">
-                <img src="images/waterfalls/Scale Haw Force 1.jpg" alt="Scale Haw Force 1" class="img-fluid">
+                <img src="images/waterfalls/Scale Haw Force 1.jpg" alt="Scale Haw Force falling in separate white streams between leafy banks" class="img-fluid" srcset="images/responsive/waterfalls-scale-haw-force-1-800.webp 800w, images/responsive/waterfalls-scale-haw-force-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2436" height="1624" loading="eager" decoding="async">
                 <p class="text-center mb-4"><small>Scale Haw Force near Hebden in North Yorkshire</small></p>
-                <img src="images/waterfalls/Scale Haw Force 2.jpg" alt="Scale Haw Force" class="img-fluid">
-                <img src="images/waterfalls/Scale Haw Force 3.jpg" alt="Scale Haw Force" class="img-fluid">
-                <img src="images/waterfalls/Scale Haw Force 4.jpg" alt="Scale Haw Force" class="img-fluid">
-                <img src="images/waterfalls/Scalebar Force 1.jpg" alt="Scalebar Force" class="img-fluid">
+                <img src="images/waterfalls/Scale Haw Force 2.jpg" alt="A broad curtain of water at Scale Haw Force above a stony pool" class="img-fluid" srcset="images/responsive/waterfalls-scale-haw-force-2-800.webp 800w, images/responsive/waterfalls-scale-haw-force-2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2560" height="1707" loading="lazy" decoding="async">
+                <img src="images/waterfalls/Scale Haw Force 3.jpg" alt="Scale Haw Force seen across dark shallows beneath overhanging trees" class="img-fluid" srcset="images/responsive/waterfalls-scale-haw-force-3-800.webp 800w, images/responsive/waterfalls-scale-haw-force-3-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2560" height="1707" loading="lazy" decoding="async">
+                <img src="images/waterfalls/Scale Haw Force 4.jpg" alt="Portrait view up the rocky stream towards Scale Haw Force" class="img-fluid" srcset="images/responsive/waterfalls-scale-haw-force-4-800.webp 800w, images/waterfalls/Scale%20Haw%20Force%204.jpg 1618w" sizes="(max-width: 840px) 94vw, 800px" width="1618" height="2427" loading="lazy" decoding="async">
+                <img src="images/waterfalls/Scalebar Force 1.jpg" alt="The lower steps of Scalebar Force framed by moss and dense green foliage" class="img-fluid" srcset="images/responsive/waterfalls-scalebar-force-1-800.webp 800w, images/responsive/waterfalls-scalebar-force-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2146" height="1610" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Scalebar Force, a 40ft waterfall in Scalebar Woods above Skipton.</small></p>
-                <img src="images/waterfalls/Scalebar Force 2.jpg" alt="Scalebar Force" class="img-fluid">
-                <img src="images/waterfalls/West Burton 1.jpg" alt="West Burton Falls" class="img-fluid">
+                <img src="images/waterfalls/Scalebar Force 2.jpg" alt="Water tumbling down successive ledges at Scalebar Force" class="img-fluid" srcset="images/responsive/waterfalls-scalebar-force-2-800.webp 800w, images/responsive/waterfalls-scalebar-force-2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2693" height="3595" loading="lazy" decoding="async">
+                <img src="images/waterfalls/West Burton 1.jpg" alt="West Burton Falls across a pool with a mossy rock in the foreground" class="img-fluid" srcset="images/responsive/waterfalls-west-burton-1-800.webp 800w, images/responsive/waterfalls-west-burton-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2560" height="1707" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>West Burton Falls, aka Cauldron Falls, was painted by Turner in 1816.</small></p>
-                <img src="images/waterfalls/West Burton 2.jpg" alt="West Burton Falls" class="img-fluid">
-                <img src="images/waterfalls/West Burton 3.jpg" alt="West Burton Falls" class="img-fluid">
-                <img src="images/waterfalls/Mill Gill Force 1.jpg" alt="Mill Gill Force" class="img-fluid">
+                <img src="images/waterfalls/West Burton 2.jpg" alt="West Burton Falls reflected in amber water beneath green trees" class="img-fluid" srcset="images/responsive/waterfalls-west-burton-2-800.webp 800w, images/responsive/waterfalls-west-burton-2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2504" height="1670" loading="lazy" decoding="async">
+                <img src="images/waterfalls/West Burton 3.jpg" alt="A boulder in the foreground of the shaded pool at West Burton Falls" class="img-fluid" srcset="images/responsive/waterfalls-west-burton-3-800.webp 800w, images/responsive/waterfalls-west-burton-3-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2463" height="1642" loading="lazy" decoding="async">
+                <img src="images/waterfalls/Mill Gill Force 1.jpg" alt="Mill Gill Force plunging down a narrow rock face into a boulder-strewn stream" class="img-fluid" srcset="images/responsive/waterfalls-mill-gill-force-1-800.webp 800w, images/responsive/waterfalls-mill-gill-force-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2721" height="3634" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Mill Gill Force is a nice walk from the village of Askrigg in Wensleydale..</small></p>
-                <img src="images/waterfalls/Aysgarth Falls 1.jpg" alt="Aysgarth Falls" class="img-fluid">
+                <img src="images/waterfalls/Aysgarth Falls 1.jpg" alt="Wide view upstream over flat rock shelves at Aysgarth Falls" class="img-fluid" srcset="images/responsive/waterfalls-aysgarth-falls-1-800.webp 800w, images/responsive/waterfalls-aysgarth-falls-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2625" height="3506" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Lower Falls at Aysgarth. A tourist attraction for over 200 years. Wordsworth visited them, Turner sketched them and they featured in Robin Hood: Prince of Thieves.</small></p>
-                <img src="images/waterfalls/Aysgarth Falls 2.JPG" alt="Aysgarth Falls" class="img-fluid">
-                <img src="images/waterfalls/Catrigg Force 1.jpg" alt="Catrigg Force" class="img-fluid">
+                <img src="images/waterfalls/Aysgarth Falls 2.JPG" alt="White water spilling over a series of limestone steps at Aysgarth Falls" class="img-fluid" srcset="images/responsive/waterfalls-aysgarth-falls-2-800.webp 800w, images/responsive/waterfalls-aysgarth-falls-2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2620" height="3494" loading="lazy" decoding="async">
+                <img src="images/waterfalls/Catrigg Force 1.jpg" alt="Catrigg Force framed by mossy cliffs with water rushing past in the foreground" class="img-fluid" srcset="images/responsive/waterfalls-catrigg-force-1-800.webp 800w, images/responsive/waterfalls-catrigg-force-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2424" height="1612" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Catrigg Force near Stainforth, just north of Settle. My first waterfall (you can tell).</small></p>
-                <img src="images/waterfalls/Catrigg Force 2.jpg" alt="Catrigg Force" class="img-fluid">
-                <img src="images/waterfalls/HengJaneFossen 1.jpg" alt="HengJaneFossen" class="img-fluid">
+                <img src="images/waterfalls/Catrigg Force 2.jpg" alt="A white plume of water in the dark cleft at Catrigg Force" class="img-fluid" srcset="images/responsive/waterfalls-catrigg-force-2-800.webp 800w, images/waterfalls/Catrigg%20Force%202.jpg 1611w" sizes="(max-width: 840px) 94vw, 800px" width="1611" height="1612" loading="lazy" decoding="async">
+                <img src="images/waterfalls/HengJaneFossen 1.jpg" alt="HengJaneFossen dropping down a steep grey cliff into green water" class="img-fluid" srcset="images/responsive/waterfalls-hengjanefossen-1-800.webp 800w, images/responsive/waterfalls-hengjanefossen-1-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2578" height="3435" loading="lazy" decoding="async">
                 <p class="text-center mb-4"><small>Hengjanefossen waterfall in Lysefjorden, Norway. Not Yorkshire I know, but I couldn't end with those Catrigg Force shots and it is pretty.</small></p>
-                <img src="images/waterfalls/HengJaneFossen 2.jpg" alt="HengJaneFossen" class="img-fluid">
+                <img src="images/waterfalls/HengJaneFossen 2.jpg" alt="Closer view of the white streams fanning across the cliff at HengJaneFossen" class="img-fluid" srcset="images/responsive/waterfalls-hengjanefossen-2-800.webp 800w, images/responsive/waterfalls-hengjanefossen-2-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2637" height="3515" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

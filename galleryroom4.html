@@ -68,9 +68,11 @@
             margin: 0 auto;
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -102,12 +104,13 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container content-container mt-5 pt-5">
         <div class="card">
             <div class="card-body">
                 <p class="text-muted mb-2"><a href="gallery.html" class="custom-link">Gallery</a></p>
-                <h2 class="mb-2">Kefalonian Conversations</h2>
+                <h1 class="h2 mb-2">Kefalonian Conversations</h1>
                 <p>In this series, I paired each colourful Kefalonian moment with its black and white counterpart. These side-by-side images invite the viewer to slow down, notice the contrasts, and reflect on how different moods, memories, or stories emerge through light and tone. A quiet visual dialogue between colour and monochrome, modern life and timeless setting.</p>
                 <p>Or at least that's what ChatGPT said, I just went along with it as a fun project outside my comfort zone being  my first attempt at taking street scenes of strangers. As you can see in the first set, even with Rayban Meta glasses I still got caught by the old guy taking his picture. He was very nice about it though, thankfully.</p>
             </div>
@@ -115,9 +118,9 @@
 
         <div class="text-container mb-4">
             <div class="d-flex justify-content-left align-items-left mt-4 mb-4">
-                <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="rounded-circle mr-3" style="width: 60px; height: 60px;">
+                <img src="images/misc/Snapseed.jpeg" alt="" class="rounded-circle mr-3" style="width: 60px; height: 60px;" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="60px" width="1464" height="1464" loading="eager" decoding="async">
                 <div class="text-left">
-                    <h6 class="mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></h6>
+                    <div class="h6 mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></div>
                     <p class="text-muted mb-0">June 28, 2025 &middot; 2 min read</p>
                 </div>
             </div>
@@ -129,10 +132,10 @@
                 <!-- Image Pair: Taverna -->
                 <div class="row mb-4">
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/taverna_color.jpg" alt="Taverna scene (colour)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/taverna_color.jpg" alt="Two people seated outside a blue-fronted taverna in Kefalonia" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-taverna-color-800.webp 800w, images/kefalonianconversations/taverna_color.jpg 1008w" sizes="(max-width: 767px) 94vw, 390px" width="1008" height="1344" loading="eager" decoding="async">
                     </div>
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/taverna_bw.jpg" alt="Taverna scene (black and white)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/taverna_bw.jpg" alt="Monochrome view of two people sitting beside the taverna doorway" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-taverna-bw-800.webp 800w, images/kefalonianconversations/taverna_bw.jpg 1008w" sizes="(max-width: 767px) 94vw, 390px" width="1008" height="1344" loading="lazy" decoding="async">
                     </div>
                     <div class="col-12 text-center mt-2">
                         <small>Timeless conversations and cold beers under a Kefalonian sky</small>
@@ -142,10 +145,10 @@
                 <!-- Image Pair: Exedra -->
                 <div class="row mb-4">
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/exedra_color.jpg" alt="Exedra Taverna (colour)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/exedra_color.jpg" alt="Scooters parked under the awning at Exedra Taverna" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-exedra-color-800.webp 800w, images/responsive/kefalonianconversations-exedra-color-1598.webp 1598w" sizes="(max-width: 767px) 94vw, 390px" width="1598" height="1198" loading="lazy" decoding="async">
                     </div>
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/exedra_bw.jpg" alt="Exedra Taverna (black and white)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/exedra_bw.jpg" alt="Exedra Taverna and parked scooters in black and white" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-exedra-bw-800.webp 800w, images/responsive/kefalonianconversations-exedra-bw-1598.webp 1598w" sizes="(max-width: 767px) 94vw, 390px" width="1598" height="1198" loading="lazy" decoding="async">
                     </div>
                     <div class="col-12 text-center mt-2">
                         <small>Morning stillness outside Exedra Taverna</small>
@@ -155,10 +158,10 @@
                 <!-- Image Pair: Shop -->
                 <div class="row mb-4">
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/shop_color.jpg" alt="Shopfront (colour)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/shop_color.jpg" alt="A car parked beside a sunlit shop with flowers above the awning" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-shop-color-800.webp 800w, images/responsive/kefalonianconversations-shop-color-1556.webp 1556w" sizes="(max-width: 767px) 94vw, 390px" width="1556" height="1167" loading="lazy" decoding="async">
                     </div>    
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/shop_bw.jpg" alt="Shopfront (black and white)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/shop_bw.jpg" alt="Monochrome view of a car and shop beneath an awning" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-shop-bw-800.webp 800w, images/responsive/kefalonianconversations-shop-bw-1556.webp 1556w" sizes="(max-width: 767px) 94vw, 390px" width="1556" height="1167" loading="lazy" decoding="async">
                     </div>
                     <div class="col-12 text-center mt-2">
                         <small>Sunlight and shade in a hidden square</small>
@@ -168,10 +171,10 @@
                 <!-- Image Pair: Church -->
                 <div class="row mb-4">
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/church_color.jpg" alt="Church scene (colour)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/church_color.jpg" alt="Café tables and chairs beside a yellow church in bright sunlight" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-church-color-800.webp 800w, images/responsive/kefalonianconversations-church-color-915.webp 915w" sizes="(max-width: 767px) 94vw, 390px" width="915" height="914" loading="lazy" decoding="async">
                     </div>
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/church_bw.jpg" alt="Church scene (black and white)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/church_bw.jpg" alt="Church doorway and empty café chairs in black and white" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-church-bw-800.webp 800w, images/responsive/kefalonianconversations-church-bw-915.webp 915w" sizes="(max-width: 767px) 94vw, 390px" width="915" height="914" loading="lazy" decoding="async">
                     </div>
                     <div class="col-12 text-center mt-2">
                         <small>Waiting outside the church</small>
@@ -181,10 +184,10 @@
                 <!-- Image Pair: Boat -->
                 <div class="row mb-4">
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/boat_color.jpg" alt="Boat on sand (colour)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/boat_color.jpg" alt="A small wooden boat pulled onto the beach beside blue water" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-boat-color-800.webp 800w, images/responsive/kefalonianconversations-boat-color-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 390px" width="2706" height="2029" loading="lazy" decoding="async">
                     </div>
                     <div class="col-md-6">
-                        <img src="images/kefalonianconversations/boat_bw.jpg" alt="Boat on sand (black and white)" class="img-fluid rounded">
+                        <img src="images/kefalonianconversations/boat_bw.jpg" alt="A lone boat and its shadow on the beach in black and white" class="img-fluid rounded" srcset="images/responsive/kefalonianconversations-boat-bw-800.webp 800w, images/responsive/kefalonianconversations-boat-bw-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 390px" width="2699" height="2024" loading="lazy" decoding="async">
                     </div>
                     <div class="col-12 text-center mt-2">
                         <small>Beached boat facing the Ionian blue</small>
@@ -195,6 +198,7 @@
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

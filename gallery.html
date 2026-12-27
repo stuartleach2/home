@@ -59,8 +59,10 @@
             z-index: 1000; /* Ensure it stays above other content */
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -73,7 +75,7 @@
                         <a class="nav-link" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Gallery</a>
+                        <a aria-current="page" class="nav-link" href="gallery.html">Gallery</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="blog.html">Blog</a>
@@ -91,9 +93,10 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
         <div class="container text-center">
-            <h2>Gallery</h2>
+            <h1 class="h2">Gallery</h1>
             <p class="mb-3">A collection of my (very) amateur photography. I hope you find something you like!</p>
             <p>
                 <a href="https://www.instagram.com/stuartleach2" class="btn my-2" style="background-color: #6f42c1; color: white;"><i class="bi bi-instagram"></i> Follow me on Instagram</a>
@@ -108,13 +111,13 @@
                     <!-- NEW: Aurora (Gallery Room 5) -->
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/aurora/IMG_3294.jpeg" alt="Lapland Aurora image">
+                            <img class="card-img-top" src="images/aurora/IMG_3294.jpeg" alt="Bands of green aurora over a snowy clearing in Finnish Lapland" srcset="images/responsive/aurora-img-3294-800.webp 800w, images/responsive/aurora-img-3294-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="3696" height="2772" loading="eager" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Lapland Aurora</h5>
+                                <h2 class="h5 card-title">Lapland Aurora</h2>
                                 <p class="card-text">Nikon D3500 and iPhone 14 aurora frames from Akaslompolo.</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
-                                        <a href="galleryroom5.html" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="galleryroom5.html" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Lapland Aurora">View</a>
                                     </div>
                                     <small class="text-muted">Feb 2026 &middot; 2 min read</small>
                                 </div>
@@ -126,13 +129,13 @@
                     <!-- First photo card -->
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/kefalonianconversations/taverna_color.jpg" alt="Kefalonian Conversations image">
+                            <img class="card-img-top" src="images/kefalonianconversations/taverna_color.jpg" alt="Two people seated outside a blue-fronted taverna in Kefalonia" srcset="images/responsive/kefalonianconversations-taverna-color-800.webp 800w, images/kefalonianconversations/taverna_color.jpg 1008w" sizes="(max-width: 767px) 94vw, 360px" width="1008" height="1344" loading="eager" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Kefalonian Conversations</h5>
+                                <h2 class="h5 card-title">Kefalonian Conversations</h2>
                                 <p class="card-text">Colour and monochrome image pairs.</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
-                                        <a href="galleryroom4.html" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="galleryroom4.html" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Kefalonian Conversations">View</a>
                                     </div>
                                     <small class="text-muted">June 2025 &middot; 3 min read</small>
                                 </div>
@@ -143,15 +146,15 @@
 
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/waterfalls/Scale Haw Force 4a.jpg" alt="Scale Haw Force 4a">
+                            <img class="card-img-top" src="images/waterfalls/Scale Haw Force 4a.jpg" alt="Water cascading over the wooded ledge at Scale Haw Force" srcset="images/responsive/waterfalls-scale-haw-force-4a-800.webp 800w, images/responsive/waterfalls-scale-haw-force-4a-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="1618" height="1618" loading="eager" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Yorkshire Dales Waterfalls</h5>
+                                <h2 class="h5 card-title">Yorkshire Dales Waterfalls</h2>
                                 <p class="card-text">Various waterfalls across North Yorkshire.</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="galleryroom3.html" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="galleryroom3.html" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Yorkshire Dales Waterfalls">View</a>
                                     </div>
                                     <small class="text-muted">Aug 24, 2024 &middot; 5 min read</small>
                                 </div>
@@ -161,15 +164,15 @@
                     
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/boats/Boats1.jpg" alt="Boat image 1">
+                            <img class="card-img-top" src="images/boats/Boats1.jpg" alt="A small rowing boat drawn up beside a larger hull and a wooden shed" srcset="images/responsive/boats-boats1-800.webp 800w, images/responsive/boats-boats1-961.webp 961w" sizes="(max-width: 767px) 94vw, 360px" width="961" height="961" loading="lazy" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Southwold Harbour B&W</h5>
+                                <h2 class="h5 card-title">Southwold Harbour B&W</h2>
                                 <p class="card-text">Old boats and sheds in black & white.</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="galleryroom1.html" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="galleryroom1.html" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Southwold Harbour B&W">View</a>
                                     </div>
                                     <small class="text-muted">Aug 2024 &middot; 2 min read</small>
                                 </div>
@@ -179,15 +182,15 @@
 
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/suffolk/Suffolk1.jpg" alt="Suffolk image 1">
+                            <img class="card-img-top" src="images/suffolk/Suffolk1.jpg" alt="A breaking wave spreads over sand beneath a blue Suffolk sky" srcset="images/responsive/suffolk-suffolk1-800.webp 800w, images/responsive/suffolk-suffolk1-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="2536" height="2537" loading="lazy" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Suffolk Coast</h5>
+                                <h2 class="h5 card-title">Suffolk Coast</h2>
                                 <p class="card-text">Seascapes and boats in colour.</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="galleryroom2.html" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="galleryroom2.html" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Suffolk Coast">View</a>
                                     </div>
                                     <small class="text-muted">Aug 2024 &middot; 2 min read</small>
                                 </div>
@@ -197,15 +200,15 @@
 
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/misc/65D3426E-D68B-40CE-9AFA-F94907AC85FA_Original.jpeg" alt="Gallery image 1">
+                            <img class="card-img-top" src="images/misc/65D3426E-D68B-40CE-9AFA-F94907AC85FA_Original.jpeg" alt="Moored rowing boats beneath a stone viaduct" srcset="images/responsive/misc-65d3426e-d68b-40ce-9afa-f94907ac85fa-original-800.webp 800w, images/responsive/misc-65d3426e-d68b-40ce-9afa-f94907ac85fa-original-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="2793" height="2793" loading="lazy" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Water</h5>
+                                <h2 class="h5 card-title">Water</h2>
                                 <p class="card-text">Miscellaneous water & waterfalls</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="https://photos.app.goo.gl/8viEHRd6iq9kBwig8" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="https://photos.app.goo.gl/8viEHRd6iq9kBwig8" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Water">View</a>
                                     </div>
                                     <small class="text-muted">Google Photo Album</small>
                                 </div>
@@ -215,15 +218,15 @@
                     
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/misc/3AB9F7DB-F721-4616-AF5A-96170942727F_Original.jpeg" alt="Gallery image 2">
+                            <img class="card-img-top" src="images/misc/3AB9F7DB-F721-4616-AF5A-96170942727F_Original.jpeg" alt="A stack of weathered rocks against a cloudy sky" srcset="images/responsive/misc-3ab9f7db-f721-4616-af5a-96170942727f-original-800.webp 800w, images/responsive/misc-3ab9f7db-f721-4616-af5a-96170942727f-original-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="2147" height="2147" loading="lazy" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Landscapes</h5>
+                                <h2 class="h5 card-title">Landscapes</h2>
                                 <p class="card-text">Amateur landscape photography</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="https://photos.app.goo.gl/m5E8fSl9TjsXUcwq2" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="https://photos.app.goo.gl/m5E8fSl9TjsXUcwq2" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Landscapes">View</a>
                                     </div>
                                     <small class="text-muted">Google Photo Album</small>
                                 </div>
@@ -233,15 +236,15 @@
                     
                     <div class="col-md-4">
                         <div class="card mb-4 box-shadow">
-                            <img class="card-img-top" src="images/misc/IMG_0773_Original.jpeg" alt="Gallery image 3">
+                            <img class="card-img-top" src="images/misc/IMG_0773_Original.jpeg" alt="Curved wooden roof above a long station platform" srcset="images/responsive/misc-img-0773-original-800.webp 800w, images/responsive/misc-img-0773-original-1600.webp 1600w" sizes="(max-width: 767px) 94vw, 360px" width="2448" height="2448" loading="lazy" decoding="async">
                             <div class="card-body">
-                                <h5 class="card-title">Architecture</h5>
+                                <h2 class="h5 card-title">Architecture</h2>
                                 <p class="card-text">Random shots of architecture</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">View</button -->
                                         <!-- button type="button" class="btn btn-sm btn-outline-secondary">Edit</button -->
-                                        <a href="https://photos.app.goo.gl/2crJezevSHH9rEkaA" class="btn my-2" style="background-color: #6f42c1; color: white;">View</a>
+                                        <a href="https://photos.app.goo.gl/2crJezevSHH9rEkaA" class="btn my-2" style="background-color: #6f42c1; color: white;" aria-label="View Architecture">View</a>
                                     </div>
                                     <small class="text-muted">Google Photo Album</small>
                                 </div>
@@ -255,6 +258,7 @@
             </div>
         </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>

@@ -70,9 +70,11 @@
 
     .divider { border-top: 1px solid #e6e6e6; margin: 24px 0; }
   </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="text-black text-center py-4">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" style="background-color: #6f42c1;">
       <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -92,12 +94,13 @@
       </div>
     </nav>
   </header>
+    <main id="main-content" tabindex="-1">
 
   <div class="container content-container mt-5 pt-5">
     <div class="card">
       <div class="card-body">
         <p class="text-muted mb-2"><a href="gallery.html" class="custom-link">Gallery</a></p>
-        <h2 class="mb-2">Lapland Aurora</h2>
+        <h1 class="h2 mb-2">Lapland Aurora</h1>
         <p>Nikon D3500 frames followed by iPhone frames from Akaslompolo. Quiet, cold, and completely unreal.</p>
         <p class="mb-0">
           <a href="blogpost4.html" class="custom-link">Read the blog post</a> for the story behind the night.
@@ -108,20 +111,77 @@
     <div class="text-container mb-4">
       <div class="d-flex justify-content-left align-items-left mt-4 mb-4">
         <!-- Keep as you have it now -->
-        <img src="images/misc/Snapseed.jpeg" alt="Stuart Leach" class="rounded-circle mr-3" style="width: 60px; height: 60px;">
+        <img src="images/misc/Snapseed.jpeg" alt="" class="rounded-circle mr-3" style="width: 60px; height: 60px;" srcset="images/responsive/misc-snapseed-160.webp 160w" sizes="60px" width="1464" height="1464" loading="eager" decoding="async">
         <div class="text-left">
-          <h6 class="mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></h6>
+          <div class="h6 mb-0"><a href="about.html" class="custom-link text-bold">Stuart Leach</a></div>
           <p class="text-muted mb-0">February 2026 &middot; 2 min read</p>
         </div>
       </div>
     </div>
 
     <div class="gallery">
-      <div id="auroraGallery"></div>
+      <div id="auroraGallery">
+      <h2 class="h3 section-title">Nikon D3500</h2>
+      <p class="section-intro">
+        These are the Nikon frames — longer exposures and a bit more detail in the sky.
+      </p>
+    
+        <img src="images/aurora/nikon/DSC_0074-Edit.jpg" alt="A slender vertical streak meets an arc of green over the forest" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0074-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0074-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="eager" decoding="async">
+        <div class="img-caption">First serious frame, Nikon</div>
+        <img src="images/aurora/nikon/DSC_0076-Edit.jpg" alt="Green ribbons of aurora curling over the snowy treeline" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0076-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0076-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Ribbons forming over treeline</div>
+        <img src="images/aurora/nikon/DSC_0077-Edit.jpg" alt="A low green arc curves upwards from the treetops" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0077-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0077-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Green arc, deeper contrast</div>
+        <img src="images/aurora/nikon/DSC_0078-Edit.jpg" alt="Violet sky below two sweeping green bands" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0078-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0078-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Quiet sky, faint movement</div>
+        <img src="images/aurora/nikon/DSC_0079-Edit.jpg" alt="Two green waves of aurora over the dark forest" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0079-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0079-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Brighter band, shifting light</div>
+        <img src="images/aurora/nikon/DSC_0080-Edit.jpg" alt="A bright pool of green light just above the treeline" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0080-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0080-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Cold silence, wide sky</div>
+        <img src="images/aurora/nikon/DSC_0082-Edit.jpg" alt="A green glow on the horizon behind silhouetted pines" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0082-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0082-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Airglow and aurora together</div>
+        <img src="images/aurora/nikon/DSC_0083-Edit.jpg" alt="A thin green band of light stretches above the snow-covered pines" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-dsc-0083-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0083-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Last Nikon frame, lingering</div>
+      <div class="divider"></div>
+      <h2 class="h3 section-title">iPhone frames</h2>
+      <p class="section-intro">
+        And then the iPhone frames — quicker, simpler, and closer to what it felt like in the moment.
+      </p>
+    
+        <img src="images/aurora/IMG_3281.jpeg" alt="A green fan of light narrows towards the horizon above snowy trees" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3281-800.webp 800w, images/responsive/aurora-img-3281-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2741" height="3655" loading="lazy" decoding="async">
+        <div class="img-caption">From the hotel car park, looking west.</div>
+        <img src="images/aurora/IMG_3282.jpeg" alt="Pale green folds taper to a point above the forest" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3282-800.webp 800w, images/responsive/aurora-img-3282-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2808" height="3744" loading="lazy" decoding="async">
+        <div class="img-caption">Due west, portrait.</div>
+        <img src="images/aurora/IMG_3285.jpeg" alt="Two green curtains of light hanging over frost-covered trees" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3285-800.webp 800w, images/responsive/aurora-img-3285-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2205" height="1654" loading="lazy" decoding="async">
+        <div class="img-caption">Due west, landscape.</div>
+        <img src="images/aurora/IMG_3286.jpeg" alt="A bright green curtain rises vertically from a line of trees" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3286-800.webp 800w, images/responsive/aurora-img-3286-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2948" height="2211" loading="lazy" decoding="async">
+        <div class="img-caption">Due west again</div>
+        <img src="images/aurora/IMG_3287.jpeg" alt="Green and violet streaks in the sky over a snowy hillside" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3287-800.webp 800w, images/responsive/aurora-img-3287-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3024" height="3024" loading="lazy" decoding="async">
+        <div class="img-caption">Facing east.</div>
+        <img src="images/aurora/IMG_3292.jpeg" alt="An arch of green light spans a snowy forest clearing" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3292-800.webp 800w, images/responsive/aurora-img-3292-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="4032" height="3024" loading="lazy" decoding="async">
+        <div class="img-caption">Facing north.</div>
+        <img src="images/aurora/IMG_3294.jpeg" alt="Bands of green aurora over a snowy clearing in Finnish Lapland" class="gallery-img img-fluid" srcset="images/responsive/aurora-img-3294-800.webp 800w, images/responsive/aurora-img-3294-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3696" height="2772" loading="lazy" decoding="async">
+        <div class="img-caption">North by north east.</div>
+        <img src="images/aurora/Snapseed.jpeg" alt="Bright parallel ribbons of aurora twist above a dark ridge" class="gallery-img img-fluid" srcset="images/responsive/aurora-snapseed-800.webp 800w, images/responsive/aurora-snapseed-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3642" height="2732" loading="lazy" decoding="async">
+        <div class="img-caption">Finally, back to the west.</div>
+      <div class="divider"></div>
+      <h2 class="h3 section-title">Lapland Landscapes</h2>
+      <p class="section-intro">
+        A few quiet frames from daytime — the same stillness, just in snow and soft light.
+      </p>
+    
+        <img src="images/aurora/nikon/Landscapes/DSC_0034-Edit_Original.jpeg" alt="Snow-laden pines in soft pink light at sunset" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-landscapes-dsc-0034-edit-original-800.webp 800w, images/responsive/aurora-nikon-landscapes-dsc-0034-edit-original-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Snow-laden forest, sunset</div>
+        <img src="images/aurora/nikon/Landscapes/DSC_0036-Edit_Original.jpeg" alt="Snow-covered cabins beneath a pink and blue winter sky" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-landscapes-dsc-0036-edit-original-800.webp 800w, images/responsive/aurora-nikon-landscapes-dsc-0036-edit-original-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
+        <div class="img-caption">Lake Akaslompolo behind cabins</div>
+        <img src="images/aurora/nikon/Landscapes/DSC_0124-Edit_Original.jpeg" alt="Reindeer in profile beside a snow-covered forest" class="gallery-img img-fluid" srcset="images/responsive/aurora-nikon-landscapes-dsc-0124-edit-original-800.webp 800w, images/responsive/aurora-nikon-landscapes-dsc-0124-edit-original-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1365" loading="lazy" decoding="async">
+        <div class="img-caption">Reindeer at forest edge</div>
+      </div>
     </div>
   </div>
 
-  <footer class="text-center">
+  </main>
+    <footer class="text-center">
     <div class="social-links">
       <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
       <a href="https://www.threads.net/@stuartleach2" target="_blank"><i class="bi bi-threads"></i> Threads</a>
@@ -130,90 +190,7 @@
     <p>Special thanks to Bootstrap for providing design templates and to ChatGPT for assistance in content creation.</p>
   </footer>
 
-  <script>
-    // Nikon aurora section (from /images/aurora/nikon/)
-    const nikonItems = [
-      { file: "DSC_0074-Edit.jpg", caption: "First serious frame, Nikon" },
-      { file: "DSC_0076-Edit.jpg", caption: "Ribbons forming over treeline" },
-      { file: "DSC_0077-Edit.jpg", caption: "Green arc, deeper contrast" },
-      { file: "DSC_0078-Edit.jpg", caption: "Quiet sky, faint movement" },
-      { file: "DSC_0079-Edit.jpg", caption: "Brighter band, shifting light" },
-      { file: "DSC_0080-Edit.jpg", caption: "Cold silence, wide sky" },
-      { file: "DSC_0082-Edit.jpg", caption: "Airglow and aurora together" },
-      { file: "DSC_0083-Edit.jpg", caption: "Last Nikon frame, lingering" }
-    ];
-
-    // iPhone aurora section (from /images/aurora/)
-    const iphoneItems = [
-      { file: "IMG_3281.jpeg", caption: "From the hotel car park, looking west." },
-      { file: "IMG_3282.jpeg", caption: "Due west, portrait." },
-      { file: "IMG_3285.jpeg", caption: "Due west, landscape." },
-      { file: "IMG_3286.jpeg", caption: "Due west again" },
-      { file: "IMG_3287.jpeg", caption: "Facing east." },
-      { file: "IMG_3292.jpeg", caption: "Facing north." },
-      { file: "IMG_3294.jpeg", caption: "North by north east." },
-      { file: "Snapseed.jpeg", caption: "Finally, back to the west." }
-    ];
-
-    // Lapland landscapes section (from /images/aurora/nikon/Landscapes/)
-    const landscapeItems = [
-      { file: "DSC_0034-Edit_Original.jpeg", caption: "Snow-laden forest, sunset" },
-      { file: "DSC_0036-Edit_Original.jpeg", caption: "Lake Akaslompolo behind cabins" },
-      { file: "DSC_0124-Edit_Original.jpeg", caption: "Reindeer at forest edge" }
-    ];
-
-    const gallery = document.getElementById("auroraGallery");
-
-    // --- Nikon intro ---
-    gallery.insertAdjacentHTML("beforeend", `
-      <h3 class="section-title">Nikon D3500</h3>
-      <p class="section-intro">
-        These are the Nikon frames — longer exposures and a bit more detail in the sky.
-      </p>
-    `);
-
-    nikonItems.forEach((item) => {
-      const src = `images/aurora/nikon/${item.file}`;
-      gallery.insertAdjacentHTML("beforeend", `
-        <img src="${src}" alt="${item.file}" class="gallery-img img-fluid">
-        <div class="img-caption">${item.caption}</div>
-      `);
-    });
-
-    // --- Transition ---
-    gallery.insertAdjacentHTML("beforeend", `
-      <div class="divider"></div>
-      <h3 class="section-title">iPhone frames</h3>
-      <p class="section-intro">
-        And then the iPhone frames — quicker, simpler, and closer to what it felt like in the moment.
-      </p>
-    `);
-
-    iphoneItems.forEach((item) => {
-      const src = `images/aurora/${item.file}`;
-      gallery.insertAdjacentHTML("beforeend", `
-        <img src="${src}" alt="${item.file}" class="gallery-img img-fluid">
-        <div class="img-caption">${item.caption}</div>
-      `);
-    });
-
-    // --- Landscapes at the bottom ---
-    gallery.insertAdjacentHTML("beforeend", `
-      <div class="divider"></div>
-      <h3 class="section-title">Lapland Landscapes</h3>
-      <p class="section-intro">
-        A few quiet frames from daytime — the same stillness, just in snow and soft light.
-      </p>
-    `);
-
-    landscapeItems.forEach((item) => {
-      const src = `images/aurora/nikon/Landscapes/${item.file}`;
-      gallery.insertAdjacentHTML("beforeend", `
-        <img src="${src}" alt="${item.file}" class="gallery-img img-fluid">
-        <div class="img-caption">${item.caption}</div>
-      `);
-    });
-  </script>
+  
 
   <!-- Bootstrap JS and dependencies (match your other gallery rooms) -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

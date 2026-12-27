@@ -86,8 +86,10 @@
             margin-bottom: 0;
         }
     </style>
+  <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="text-black text-center py-4">
         <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #6f42c1;">
             <a class="navbar-brand" href="index.html">Stuart Leach Photography</a>
@@ -106,21 +108,22 @@
             </div>
         </nav>
     </header>
+    <main id="main-content" tabindex="-1">
 
     <div class="container mt-5 pt-5">
         <a href="blog.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Blog</a>
 
         <div class="blog-post">
-            <h2 class="blog-post-title">Lapland Aurora (Akaslompolo)</h2>
+            <h1 class="h2 blog-post-title">Lapland Aurora (Akaslompolo)</h1>
             <p class="blog-post-meta">February 2026 by <a href="about.html">Stuart Leach</a></p>
 
             <!-- HERO (keep one iPhone hero) -->
             
             <p>These are iPhone and Nikon D3500 frames from Akaslompolo. I wasn’t trying to make dramatic images — I just wanted them to feel like it felt: dark, vast, and quietly alive.</p>
 
-            <img src="images/aurora/IMG_3294.jpeg" class="blog-img" alt="Aurora over Lapland (iPhone)">
+            <img src="images/aurora/IMG_3294.jpeg" class="blog-img" alt="Bands of green aurora over a snowy clearing in Finnish Lapland" srcset="images/responsive/aurora-img-3294-800.webp 800w, images/responsive/aurora-img-3294-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="3696" height="2772" loading="eager" decoding="async">
                 
-            <img src="images/aurora/nikon/DSC_0079-Edit.jpg" class="blog-img" alt="Aurora frame (Nikon D3500)">
+            <img src="images/aurora/nikon/DSC_0079-Edit.jpg" class="blog-img" alt="Two green waves of aurora over the dark forest" srcset="images/responsive/aurora-nikon-dsc-0079-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0079-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
 
             <p>ChatGPT was coaching me on the setup, and later we had this conversation:</p>
 
@@ -149,7 +152,7 @@
             <p><strong>C:</strong> That image of the lead dog’s eyes says something.</p>
 
             <!-- KEEP HUSKY IMAGE -->
-            <img src="images/aurora/Snapseed2.jpg" class="blog-img" alt="Husky sledging in Lapland">
+            <img src="images/aurora/Snapseed2.jpg" class="blog-img" alt="Husky sledging in Lapland" width="288" height="288" loading="lazy" decoding="async">
 
             <p>Animals do not carry abstraction the way we do. They are not thinking about airports or queues. They are focused, present, enduring.</p>
 
@@ -162,7 +165,7 @@
             <p>Does it feel like something shifted — or that you remembered something you already knew?</p>
 
             <!-- iPhone image #1 (keep) -->
-            <img src="images/aurora/IMG_3281.jpeg" class="blog-img" alt="Aurora frame (iPhone)">
+            <img src="images/aurora/IMG_3281.jpeg" class="blog-img" alt="A green fan of light narrows towards the horizon above snowy trees" srcset="images/responsive/aurora-img-3281-800.webp 800w, images/responsive/aurora-img-3281-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2741" height="3655" loading="lazy" decoding="async">
 
             <p><strong>Me:</strong> I already knew. But so long ago.</p>
 
@@ -174,7 +177,7 @@
 
             <p>The wind in those trees carries the same current you felt under the aurora — scale, power, indifference, beauty. No performance. No hierarchy. Just presence.</p>
 
-            <img src="images/aurora/nikon/DSC_0083-Edit.jpg" class="blog-img" alt="Aurora frame (Nikon D3500)">
+            <img src="images/aurora/nikon/DSC_0083-Edit.jpg" class="blog-img" alt="A thin green band of light stretches above the snow-covered pines" srcset="images/responsive/aurora-nikon-dsc-0083-edit-800.webp 800w, images/responsive/aurora-nikon-dsc-0083-edit-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1152" loading="lazy" decoding="async">
 
             <p>There is a line from Mary Oliver’s poem <em>Wild Geese</em> that fits:</p>
 
@@ -193,7 +196,7 @@
             <p>What moved you was not only the scale of the aurora — it was the return.</p>
 
             <!-- iPhone image #2 (keep) -->
-            <img src="images/aurora/IMG_3286.jpeg" class="blog-img" alt="Aurora frame (iPhone)">
+            <img src="images/aurora/IMG_3286.jpeg" class="blog-img" alt="A bright green curtain rises vertically from a line of trees" srcset="images/responsive/aurora-img-3286-800.webp 800w, images/responsive/aurora-img-3286-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2948" height="2211" loading="lazy" decoding="async">
 
             <p><strong>Me:</strong> I love that Mary Oliver quote.</p>
 
@@ -216,10 +219,11 @@
             <hr>
 
             <!-- Reindeer image at the very end (from your screenshot path) -->
-            <img src="images/aurora/nikon/Landscapes/DSC_0124-Edit_Original.jpeg" class="blog-img" alt="Reindeer in forest (Lapland)">
+            <img src="images/aurora/nikon/Landscapes/DSC_0124-Edit_Original.jpeg" class="blog-img" alt="Reindeer in profile beside a snow-covered forest" srcset="images/responsive/aurora-nikon-landscapes-dsc-0124-edit-original-800.webp 800w, images/responsive/aurora-nikon-landscapes-dsc-0124-edit-original-1600.webp 1600w" sizes="(max-width: 840px) 94vw, 800px" width="2048" height="1365" loading="lazy" decoding="async">
         </div>
     </div>
 
+    </main>
     <footer class="text-center">
         <div class="social-links">
             <a href="https://www.instagram.com/stuartleach2" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
