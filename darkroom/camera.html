@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>West Burton Falls · Camera Lab · Stuart Leach Photography</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="camera.css">
+<script defer src="camera.js"></script>
+</head>
+<body>
+<header><a href="../index.html">← Stuart Leach Photography</a><span>Camera Lab</span></header>
+<main>
+<p class="eyebrow">Field study 02 &nbsp; / &nbsp; Yorkshire Dales</p>
+<h1>West Burton Falls</h1>
+<p class="intro">How much of the waterfall would you keep in focus if the little mossy rock were the subject?</p>
+<div class="bench">
+<div class="viewer">
+<div class="scene">
+<img id="photo" src="../images/responsive/waterfalls-west-burton-1-800.webp" width="800" height="533" alt="West Burton Falls beyond a mossy rock in the foreground">
+<canvas hidden id="preview" width="800" height="533" role="img" aria-label="Simulated view of West Burton Falls focused on the foreground rock"></canvas>
+</div>
+<div class="strip"><span id="reading">West Burton Falls</span><span id="ev"></span></div>
+<div id="meter" hidden aria-hidden="true"><i></i></div>
+<div class="legend" hidden><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
+</div>
+<section hidden class="panel" aria-label="Camera controls">
+<div class="switch"><button id="study" aria-pressed="true">Hold brightness</button><button id="manual" aria-pressed="false">Manual</button></div>
+<p id="mode">Brightness stays steady so you can study one effect at a time. The meter shows what would happen in manual.</p>
+<label for="aperture">Aperture <output for="aperture" id="a"></output></label>
+<input id="aperture" type="range" min="0" max="5" value="3">
+<label for="shutter">Shutter speed <output for="shutter" id="s"></output></label>
+<input id="shutter" type="range" min="0" max="10" value="4">
+<label for="iso">ISO <output for="iso" id="i"></output></label>
+<input id="iso" type="range" min="0" max="8" value="2">
+<div class="switch"><button id="original" aria-pressed="false">View photograph</button><button id="reset">Reset study</button></div>
+<p id="advice" role="status"></p>
+</section>
+</div>
+<p id="loading" role="status">The interactive study needs JavaScript and the photograph to load.</p>
+<section class="notes">
+<h2>Three ways to look</h2>
+<p>Choose a starting point, then move just one slider. Watch the rock, the falling water and the shadows under the trees in turn.</p>
+<div class="switch exercises" hidden>
+<button data-shot="0,4,2">Isolate the rock</button>
+<button data-shot="3,0,2">Freeze the spray</button>
+<button data-shot="3,4,8">See the grain</button>
+</div>
+<h2>The exposure triangle</h2>
+<p>Try <button id="challenge" hidden>the two-stop challenge</button> in manual. The starting exposure is f/8, 1/60 s and ISO 400. At 1/250 s the shutter lets in roughly a quarter of the light. Can you bring the meter back to zero while keeping that faster shutter speed?</p>
+<details><summary>Two ways back to zero</summary><p>Open the lens to f/4 and the trees soften. Or stay at f/8 and raise ISO to 1600. The second route brightens the result without collecting more light, making noise more visible.</p></details>
+<p class="settings">Inspired by the Nikon D3500 and Sigma 17–50 mm f/2.8</p>
+<p>This is a simulation using one finished photograph. The starting settings are teaching examples. Background blur, spray and grain are illustrative. The original exposure already smoothed the water, so the extra droplets are invented. Nothing you try is saved or sent.</p>
+<a href="../darkroom.html">Explore the Digital Darkroom →</a>
+<a href="../galleryroom3.html">Visit the waterfalls gallery →</a>
+</section>
+</main>
+<footer><a href="../privacy.html">Privacy</a></footer>
+</body>
+</html>

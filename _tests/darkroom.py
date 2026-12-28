@@ -74,6 +74,39 @@ with sync_playwright() as driver:
                 expect(page.locator('#'+slider+'Out')).to_have_text(value + '%')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
+        page.goto(url.replace('darkroom.html','darkroom/camera.html'))
+        expect(page.locator('#preview')).to_be_visible()
+        expect(page.locator('#ev')).to_have_text('0 EV')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.screenshot(path=f'darkroom-lab-{width}.png', full_page=True)
+        def sample():
+            return page.locator('#preview').evaluate("""el => {
+              const ctx = el.getContext('2d');
+              return [ctx.getImageData(330,150,150,150),ctx.getImageData(320,410,120,48)]
+                .map(img => img.data.reduce((a,b) => (31*a+b)|0,0));
+            }""")
+        initial = sample()
+        page.click('[data-shot="0,4,2"]')
+        shallow = sample()
+        assert shallow[0] != initial[0] and shallow[1] == initial[1]
+        page.click('[data-shot="3,0,2"]')
+        fast = sample()
+        assert fast[0] != initial[0] and fast[1] == initial[1]
+        page.click('[data-shot="3,4,8"]')
+        assert sample()[1] != initial[1]
+        page.click('#challenge')
+        expect(page.locator('#ev')).to_have_text('-2 EV')
+        for control in ('aperture','iso'):
+            page.click('#challenge')
+            for _ in range(2):
+                page.locator('#'+control).press('ArrowLeft' if control=='aperture' else 'ArrowRight')
+            expect(page.locator('#ev')).to_have_text('0 EV')
+        page.click('#original')
+        expect(page.locator('#photo')).to_be_visible()
+        page.click('#reset')
+        expect(page.locator('#study')).to_have_attribute('aria-pressed','true')
+        assert sample() == initial
+        assert not errors, errors
         page.close()
     browser.close()
 server.shutdown()
