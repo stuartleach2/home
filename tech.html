@@ -134,6 +134,23 @@
       box-shadow: 0 14px 34px rgba(0,0,0,.12);
     }
 
+    #playground{scroll-margin-top:90px}
+    .play-card{overflow:hidden}
+    .play-card img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+    .play-card,.play-card:hover,.play-card:focus{color:var(--text);text-decoration:none}
+    .play-card:focus-visible{outline:3px solid var(--brand-purple);outline-offset:4px}
+    .play-card strong,#playground .eyebrow{color:var(--brand-purple)}
+    .play-card:hover strong,.play-card:focus strong{text-decoration:underline}
+    @media (prefers-reduced-motion:no-preference){
+      @supports (animation-timeline:view()){
+        @keyframes playground-rise{from{transform:translateY(12px);opacity:.7}}
+        .play-entry{animation:playground-rise linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
+      }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .play-card,.play-card:hover{transition:none;transform:none}
+    }
+
     .topic-icon{
       width: 48px;
       height: 48px;
@@ -265,24 +282,46 @@
   </div>
 
   <main id="main-content" tabindex="-1" class="container my-5">
-    <section class="row mb-5">
-      <div class="col-lg-9 mx-auto text-center">
-        <h2 class="h4 font-weight-bold mb-3">Things I’m learning and sharing</h2>
-        <p class="section-intro mx-auto mb-0">
-          This is a place for the things I learn by making, experimenting and occasionally getting things wrong.
-          Some begin with photography, others lead into art, technology or completely different directions.
-          Where something might be useful to someone else, I’ll try to turn what I learned into a practical guide.
-        </p>
+    <section id="playground" aria-labelledby="playground-heading" class="mb-4">
+      <p class="eyebrow mb-2">Still learning.</p>
+      <h2 id="playground-heading" class="h3 font-weight-bold">The Photography Playground</h2>
+      <p class="section-intro mb-4">One of the things I enjoy most about photography is that there’s always something else to discover. These little experiments are an invitation to explore some of the things I’m still learning myself.</p>
+      <div class="row">
+        <div class="col-md-6 mb-4 play-entry">
+          <a class="card topic-card play-card" href="darkroom/camera.html">
+            <img src="images/responsive/waterfalls-west-burton-1-800.webp" width="800" height="400"
+                 srcset="images/responsive/waterfalls-west-burton-1-800.webp 800w, images/responsive/waterfalls-west-burton-1-1600.webp 1600w"
+                 sizes="(min-width:1200px) 540px, (min-width:768px) 46vw, 94vw" alt="A curtain of white water above a mossy rock">
+            <div class="card-body p-4 d-flex flex-column">
+              <p class="small text-muted mb-1">West Burton Falls · Yorkshire Dales</p>
+              <h3 class="h4 font-weight-bold">Camera Lab</h3>
+              <p>Would you freeze the spray or let the water turn silky? Try different shutter speeds, apertures and ISO settings.</p>
+              <strong class="mt-auto">Try the Camera Lab <span aria-hidden="true">→</span></strong>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 mb-4 play-entry">
+          <a class="card topic-card play-card" href="darkroom.html">
+            <img src="images/responsive/waterfalls-scale-haw-force-4a-800.webp" width="800" height="400"
+                 srcset="images/responsive/waterfalls-scale-haw-force-4a-800.webp 800w, images/responsive/waterfalls-scale-haw-force-4a-1600.webp 1600w"
+                 sizes="(min-width:1200px) 540px, (min-width:768px) 46vw, 94vw" alt="Water tumbling over dark ledges beneath green leaves">
+            <div class="card-body p-4 d-flex flex-column">
+              <p class="small text-muted mb-1">Scale Haw Force · Yorkshire Dales</p>
+              <h3 class="h4 font-weight-bold">Digital Darkroom</h3>
+              <p>How much blue can you add to the shadows before the mood changes? Try it alongside a little yellow in the highlights.</p>
+              <strong class="mt-auto">Open the Digital Darkroom <span aria-hidden="true">→</span></strong>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
     <section aria-labelledby="learning-paths-heading">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
         <div>
-          <p class="eyebrow text-muted mb-2">Start here</p>
           <h2 id="learning-paths-heading" class="h3 font-weight-bold mb-2">Learning Paths</h2>
           <p class="section-intro mb-0">
-            Creative experiments and practical guides from subjects I have explored over time.
+            This is a place for the things I learn by making, experimenting and occasionally getting things wrong. Some begin with photography, others lead into art, technology or completely different directions.
           </p>
         </div>
       </div>
@@ -292,7 +331,7 @@
           <article class="card topic-card">
             <div class="card-body p-4">
               <div class="topic-icon"><i class="bi bi-camera" aria-hidden="true"></i></div>
-              <span class="status-badge">Coming Soon</span>
+              <a class="status-badge" href="#playground">Photography Playground ↑</a>
               <h3 class="h5 font-weight-bold">Photography &amp; Editing</h3>
               <p class="text-muted font-italic">Composition, perspective, editing and the small lessons that make photographs better.</p>
               <h4 class="h6 font-weight-bold">Possible topics</h4>

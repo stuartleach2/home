@@ -108,6 +108,20 @@ with sync_playwright() as driver:
         expect(page.locator('#study')).to_have_attribute('aria-pressed','true')
         assert sample() == initial
         assert not errors, errors
+        # Check both routes from Learning with the same Bootstrap version as the site.
+        page.route('https://**/*', lambda route: route.abort())
+        page.route('**/bootstrap.min.css', lambda route: route.fulfill(
+            path='layout/node_modules/bootstrap/dist/css/bootstrap.min.css', content_type='text/css'))
+        page.goto(url.replace('darkroom.html', 'tech.html'))
+        cards = page.locator('#playground .play-card')
+        expect(cards).to_have_count(2)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        for n, path in enumerate(('darkroom/camera.html', 'darkroom.html')):
+            expect(cards.nth(n)).to_have_attribute('href', path)
+            assert cards.nth(n).locator('img').evaluate('img => img.naturalWidth > 0')
+        boxes = [cards.nth(n).bounding_box() for n in range(2)]
+        assert (boxes[0]['y'] == boxes[1]['y']) == (width >= 768)
+        page.locator('#playground').screenshot(path=f'darkroom-play-{width}.png', animations='disabled')
         page.close()
     browser.close()
 server.shutdown()
