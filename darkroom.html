@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Scale Haw Force · The Digital Darkroom · Stuart Leach Photography</title>
 <link rel="stylesheet" href="darkroom/style.css">
-<script defer src="darkroom/study.js"></script>
+<script defer src="darkroom/study.js?v=2"></script>
 </head>
 <body>
 <header><a href="index.html">← Stuart Leach Photography</a><span>Digital Darkroom</span></header>
@@ -16,7 +16,7 @@
 <p class="intro">Near Hebden, North Yorkshire &nbsp; · &nbsp; 17 July 2020</p>
 <aside class="reflection"><h2>Still learning.</h2>
 <p>Six years after taking this photograph, I’m still wondering whether I got the edit right. A little less brightness, perhaps. A little more contrast.</p>
-<p>Have a go at your own interpretation. I might even prefer yours.</p></aside>
+<p>Have a go at your own interpretation.</p></aside>
 <div class="bench">
 <section class="viewer" aria-label="Compare the photograph">
 <div class="stage">
@@ -34,12 +34,11 @@
 <section class="panel" aria-label="Editing controls" hidden>
 <label for="preset">Starting point</label>
 <select id="preset">
-<option value="stuart">Stuart’s alternative edit</option>
+<option value="neutral" selected>As published</option>
 <option value="dusk">Blue hour · blue &amp; yellow</option>
 <option value="north">Scandinavian stillness</option>
 <option value="mono">Dramatic monochrome</option>
 <option value="wash">Soft watercolour</option>
-<option value="neutral">As published</option>
 <option value="custom" disabled>Custom edit</option>
 </select>
 <div class="tools" role="group" aria-label="Editing tools">
@@ -51,9 +50,9 @@
 </div>
 <fieldset id="light"><legend>Light and shade</legend>
 <label for="brightness">Brightness <output id="brightnessOut" for="brightness"></output></label>
-<input type="range" id="brightness" min="-50" max="50" value="-6">
+<input type="range" id="brightness" min="-50" max="50" value="0">
 <label for="contrast">Contrast <output id="contrastOut" for="contrast"></output></label>
-<input type="range" id="contrast" min="-50" max="50" value="14">
+<input type="range" id="contrast" min="-50" max="50" value="0">
 <label for="highlights">Highlights <output id="highlightsOut" for="highlights"></output></label>
 <input type="range" id="highlights" min="-50" max="50" value="0">
 <label for="shadows">Shadows <output id="shadowsOut" for="shadows"></output></label>

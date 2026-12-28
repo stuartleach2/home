@@ -9,12 +9,25 @@ url = f'http://127.0.0.1:{server.server_port}/darkroom.html'
 with sync_playwright() as driver:
     browser = driver.chromium.launch()
     for width in (390, 1366):
-        page = browser.new_page(viewport=dict(width=width, height=900))
+        page = browser.new_page(device_scale_factor=3 if width == 390 else 1, viewport=dict(width=width, height=900))
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         expect(page.locator('#edit')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        expect(page.locator('#preset')).to_have_value('neutral')
+        expect(page.locator('#preset option[value=stuart]')).to_have_count(0)
+        # Compare with the whole responsive image, including on high-density phones.
+        assert page.evaluate('''() => {
+            const edit = document.querySelector('#edit');
+            const ref = document.createElement('canvas');
+            ref.width = edit.width;
+            ref.height = edit.height;
+            ref.getContext('2d').drawImage(document.querySelector('#source'), 0, 0, ref.width, ref.height);
+            const pixels = c => c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+            const expected = pixels(ref);
+            return pixels(edit).every((v,i) => Math.abs(v-expected[i]) <= 1);
+        }''')
         page.screenshot(path=f'darkroom-{width}.png', full_page=True)
         page.locator('#split').press('ArrowRight')
         expect(page.locator('#split')).to_have_value('51')
@@ -36,8 +49,9 @@ with sync_playwright() as driver:
         expect(page.locator('#split')).to_have_value('0')
         page.click('#reset')
         expect(page.locator('#square')).to_have_attribute('aria-pressed','true')
-        expect(page.locator('#brightnessOut')).to_have_text('-6%')
-        expect(page.locator('#contrastOut')).to_have_text('14%')
+        expect(page.locator('#preset')).to_have_value('neutral')
+        expect(page.locator('#brightnessOut')).to_have_text('0%')
+        expect(page.locator('#contrastOut')).to_have_text('0%')
         expect(page.locator('#zoom')).to_have_value('100')
         expect(page.locator('#split')).to_have_value('50')
         page.wait_for_function('document.querySelector("#edit").height === document.querySelector("#edit").width')
