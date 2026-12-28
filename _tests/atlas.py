@@ -31,6 +31,7 @@ for path in [*Path('.').glob('*.html'), Path('_publishing/article.tpl')]:
 
 with sync_playwright() as driver:
     browser = driver.chromium.launch(args=['--enable-unsafe-swiftshader'])
+    last = list(routes.values())[-1]
     for width, height in [(390, 844), (1366, 900)]:
         page = browser.new_page(viewport=dict(width=width, height=height))
         errors = []
@@ -54,11 +55,11 @@ with sync_playwright() as driver:
             page.locator('article:visible img').evaluate('img => img.decode()')
             expect(page.locator('.pin.active')).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        expect(page.locator('article:visible h2')).to_have_text('Riga')
+        expect(page.locator('article:visible h2')).to_have_text(last)
         page.click('#play')
         expect(page.locator('article:visible h2')).to_have_text('Kefalonia')
         page.click('#prev')
-        expect(page.locator('article:visible h2')).to_have_text('Riga')
+        expect(page.locator('article:visible h2')).to_have_text(last)
         page.click('#next')
         expect(page.locator('article:visible h2')).to_have_text('Kefalonia')
         for slug, name in routes.items():
@@ -102,6 +103,6 @@ with sync_playwright() as driver:
     expect(page.locator('article:visible h2')).to_have_text('Kefalonia')
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
-    expect(plain.locator('article:visible')).to_have_count(8)
+    expect(plain.locator('article:visible')).to_have_count(len(routes))
     browser.close()
 server.shutdown()

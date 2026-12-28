@@ -1,7 +1,7 @@
 name: Atlas preview
 on:
   pull_request:
-    paths: ['atlas.html', 'atlas/**', '.github/workflows/atlas.yml', '_tests/atlas.py']
+    paths: ['darkroom.html', 'darkroom/**', '_tests/darkroom.py', 'atlas.html', 'atlas/**', '.github/workflows/atlas.yml', '_tests/atlas.py']
 permissions:
   contents: read
 jobs:
@@ -17,9 +17,12 @@ jobs:
           npm install --prefix layout --ignore-scripts bootstrap@4.5.2 jquery@3.5.1
           python3 -m playwright install --with-deps chromium
           python3 _tests/atlas.py
+          python3 _tests/darkroom.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: atlas-previews
-          path: atlas-*.png
+          path: |
+            atlas-*.png
+            darkroom-*.png
           retention-days: 7

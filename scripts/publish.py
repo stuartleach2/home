@@ -71,6 +71,54 @@ def metadata(entry, description, published):
     return '\n    '.join(lines)
 
 
+def connect_atlas(spec, root, files, entry):
+    """Link to a known stop or append one approved destination."""
+    atlas = (root / 'atlas.html').read_text(encoding='utf8')
+    new = isinstance(spec, dict)
+    key = required(spec['place'] if new else spec)
+    if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', key):
+        raise ValueError('Invalid Atlas place key')
+    if new:
+        if f'data-place="{key}"' in atlas:
+            raise ValueError('Existing destination. Use its place key alone.')
+        name, region = (required(spec[k]) for k in ('name', 'region'))
+        lat, lon = (spec[k] for k in ('lat', 'lon'))
+        for value, limit in [(lat, 90), (lon, 180)]:
+            if type(value) not in (float, int) or not -limit <= value <= limit:
+                raise ValueError('Invalid Atlas coordinates')
+        marker = '</article>\n</section>'
+        if atlas.count(marker) != 1:
+            raise ValueError('Check the Atlas section')
+        card = (f'<article data-place="{key}" data-lat="{lat:.2f}" data-lon="{lon:.2f}">\n'
+                f'<img loading="lazy" src="{entry["thumbnail"]}" alt="{escape(entry["imageAlt"])}">\n'
+                f'<small>{escape(region)}</small><h2>{escape(name)}</h2>\n'
+                f'<p>{escape(entry["excerpt"])}</p>\n')
+        atlas = atlas.replace(marker, '</article>\n' + card + marker)
+    # Match the static Atlas template and fail closed if its structure changes.
+    matches = list(re.finditer(
+        rf'<article data-place="{key}" data-lat="([-.0-9]+)" data-lon="([-.0-9]+)">(.*?)</article>',
+        atlas, re.S))
+    if len(matches) != 1 or f'href="{entry["url"]}"' in atlas:
+        raise ValueError('Unknown or duplicate Atlas destination or story')
+    stop = matches[0]
+    lat, lon = map(float, stop.group(1, 2))
+    heading = re.search(r'<h2>([^<]+)</h2>', stop[3])
+    if not heading:
+        raise ValueError('Missing Atlas heading')
+    link = f'<a href="{entry["url"]}">{escape(entry["title"])}</a>\n'
+    files['atlas.html'] = atlas[:stop.end(3)] + link + atlas[stop.end(3):]
+    coords = (f'{abs(lat):.2f}° {"S" if lat < 0 else "N"} · '
+              f'{abs(lon):.2f}° {"W" if lon < 0 else "E"}')
+    aside = (f'<aside class="atlas-link" aria-label="Photographic atlas">\n'
+             f'        <strong>{heading[1]}</strong> <span>{coords}</span>\n'
+             f'        <a href="atlas.html?place={key}">Find this place on the Atlas '
+             '<span aria-hidden="true">→</span></a>\n      </aside>\n    ')
+    article = files[entry['url']]
+    if article.count('</head>') != 1 or article.count('</main>') != 1:
+        raise ValueError('Check the article template')
+    files[entry['url']] = article.replace('</head>', '<link rel="stylesheet" href="atlas/links.css">\n</head>').replace('</main>', aside + '</main>')
+
+
 def prepare(draft, root, stage):
     if draft.is_relative_to(root):
         raise ValueError('Keep the draft outside the repository')
@@ -134,6 +182,8 @@ def prepare(draft, root, stage):
     template = Template((root / '_publishing/article.tpl').read_text(encoding='utf8'))
     files[page] = template.substitute(metadata=metadata(entry, required(data['description']), published),
                                       article='\n            '.join(body), year=published.year)
+    if 'atlas' in data:
+        connect_atlas(data['atlas'], root, files, entry)
     obj = json.dumps(entry, ensure_ascii=False, indent=4).replace('\n', '\n    ')
     for path, marker, replacement in [
         (index, '<div id="blog-posts"><ul>', f'<div id="blog-posts"><ul>\n                    <li><a href="{page}">{escape(title)}</a></li>'),
