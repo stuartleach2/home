@@ -148,7 +148,17 @@ def browser_check(root, article, css):
                         img.scroll_into_view_if_needed()
                         img.evaluate('img => img.decode()')
                         assert img.get_attribute('alt')
-            for term, category, target in [('testkeyword', 'Photography', article),
+            for filename in ['folklore.html', 'blogpost10.html', 'blogpost11.html']:
+                page.goto((ROOT / filename).as_uri())
+                page.evaluate('css => {const s=document.createElement("style"); s.textContent=css; document.head.prepend(s)}', css)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), filename
+                assert page.locator('main h1').count() == 1
+                for img in page.locator('main img').all():
+                    img.evaluate('img => img.decode()')
+                    assert img.get_attribute('alt')
+            for term, category, target in [('Shuck', 'Folklore', 'blogpost10.html'),
+                                           ('Dunwich', 'Folklore', 'blogpost11.html'),
+                                           ('testkeyword', 'Photography', article),
                                            ('Riga', 'Travel', 'blogpost9.html')]:
                 page.goto((root / 'blog.html').as_uri() + f'?search={term}&category={category}')
                 assert page.locator(f'#blog-posts a[href="{target}"]').count(), term
