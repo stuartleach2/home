@@ -105,6 +105,29 @@ def exercise():
         else:
             raise AssertionError('Duplicate accepted')
         print('Draft tests passed')
+        # Exercise both Atlas modes in the isolated copy only.
+
+        shutil.copyfile(ROOT / 'atlas.html', root / 'atlas.html')
+        before = (root / 'atlas.html').read_bytes()
+        data.update(slug='atlas-example', atlas='unknown-stop')
+        draft.write_text(json.dumps(data))
+        try:
+            publish(draft, root, True)
+        except ValueError as error:
+            assert 'Atlas' in str(error)
+        else:
+            raise AssertionError('Unknown Atlas stop accepted')
+        assert before == (root / 'atlas.html').read_bytes()
+        for slug, spec in [('riga', 'riga'), ('sample-place', dict(
+                place='sample-place', name='A & B', region='Test', lat=-21.1, lon=-3.2))]:
+            data.update(slug='example-' + slug, atlas=spec, tags=['different'])
+            draft.write_text(json.dumps(data))
+            new_page = publish(draft, root, True)
+            atlas = html.parse(str(root / 'atlas.html'))
+            assert atlas.xpath(f'//article[@data-place="{slug}"]//a[@href="{new_page}"]')
+            story = html.parse(str(root / new_page))
+            assert story.xpath('//aside/a/@href') == ['atlas.html?place=' + slug]
+        check(root, assets=False)
         yield root, page
 
 

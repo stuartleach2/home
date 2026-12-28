@@ -125,3 +125,15 @@ git status --short
 The first command lists the proposed files without changing the site. The second creates the next numbered article, WebP derivatives and updates the catalogue, HTML fallback and sitemap. Edit existing articles directly. The generator refuses an existing image directory. Never commit the private draft or the temporary test site.
 
 The browser check uses local Bootstrap CSS and Chromium at 375 and 1280 pixels with external requests blocked. See the publishing workflow for installation and the optional `--browser` argument. Check the live mobile menu and social card separately.
+
+### Optional Atlas connection
+
+Leave out the atlas field for a story without a location. To add a link in both directions, include a top-level field such as `"atlas": "riga"` in the private draft. Reuse the exact data-place value from atlas.html.
+
+For a new stop use a new key and approved, approximate public coordinates. This example illustrates the format only.
+
+~~~json
+"atlas": {"place":"cambridge","name":"Cambridge","region":"England","lat":52.21,"lon":0.12}
+~~~
+
+The new stop uses the first photograph, its alt text and the excerpt. It joins the end of the tour. Check the pin and both links in the preview branch. Never use sensitive locations or extract coordinates automatically.
