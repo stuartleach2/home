@@ -1,1 +1,7 @@
-/* Reserved for future shared styles; intentionally empty to preserve current page appearance. */
+/* Bootstrap 4.5.2 body stack, also for the standalone tools and privacy page. */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+button, input, optgroup, select, textarea {
+  font-family: inherit;
+}

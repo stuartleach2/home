@@ -3,16 +3,16 @@ body.unseen { background:#121219; margin:0 }
 .unseen footer {background:#6f42c1;color:white;padding:22px 0;text-align:center}
 .unseen .social-links a {color:white;margin:0 10px}
 .unseen .navbar-brand {font-size:min(5.2vw,1.25rem)}
-#main-content.night {color:#eee9df; font:clamp(18px,1.5vw,21px)/1.78 Georgia,serif; padding:4vw 0 5rem}
+#main-content.night {color:#eee9df; font-size:clamp(18px,1.5vw,21px);line-height:1.78; padding:4vw 0 5rem}
 .night article,.night .wrap {width:89%;max-width:1110px;margin:auto}
 .night article > * {max-width:660px;margin:0 auto 1.4em}
-.night h1,.night h2,.night h3 {font-family:Georgia,serif;font-weight:400;line-height:1.09;color:#faf3e6;text-wrap:balance}
+.night h1,.night h2,.night h3 {font-weight:400;line-height:1.09;color:#faf3e6;text-wrap:balance}
 .night h1 {font-size:clamp(2.55rem,6.2vw,5.6rem);letter-spacing:-.04em;margin:.24em auto}
 .night h2 {font-size:clamp(1.9rem,4vw,2.8rem);margin:1.6em auto .6em}
 .night h3 {font-size:2rem;margin:.5em 0}
 .night a {color:#d4baff;text-decoration:underline;text-underline-offset:.2em}
 .night a:hover,.night a:focus {color:white}
-.night small,.night figcaption,.night .by,.night aside,.night nav {font:1rem/1.65 system-ui,sans-serif;color:#c5bfcf}
+.night small,.night figcaption,.night .by,.night aside,.night nav {font-size:1rem;line-height:1.65;color:#c5bfcf}
 .night small {font-size:.76rem;color:#cfb4fb;letter-spacing:.17em;text-transform:uppercase;font-weight:600}
 .night .mast {max-width:970px;text-align:center;padding:2rem 0;margin:0 auto 1.4rem}
 .night .mast p {margin:.8em auto 0}
