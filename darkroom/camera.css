@@ -1,6 +1,6 @@
 .scene{background:#08090d}
 .scene>*{display:block;width:100%;height:auto;max-height:54svh;object-fit:contain}
-.strip{display:flex;justify-content:space-between;margin:12px 0;color:#efd49b;font:clamp(12px,3.6vw,16px) monospace}
+.strip{display:flex;justify-content:space-between;margin:12px 0;color:#efd49b;font-size:clamp(12px,3.6vw,16px);font-variant-numeric:tabular-nums}
 #meter{height:12px;margin:0 9px;background:linear-gradient(#696277,#696277) center/100% 1px no-repeat,repeating-linear-gradient(90deg,#9788a9 0 1px,transparent 1px 5.55556%);border-right:1px solid #9788a9}
 #meter i{display:block;position:relative;left:var(--position,50%);transform:translateX(-50%);width:4px;height:100%;background:#ffdf8b}
 .legend{margin-top:2px}

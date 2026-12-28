@@ -4,7 +4,7 @@
  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0v6l9-3z" fill="#6f42c1"/></marker><filter id="s"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".12"/></filter></defs>
  <rect width="1200" height="520" rx="24" fill="#f7f4fc"/>
  <g fill="none" stroke="#6f42c1" stroke-width="5" marker-end="url(#a)"><path d="M255 155h95"/><path d="M555 155h90"/><path d="M850 155h95"/><path d="M1035 220v80"/><path d="M945 365h-95"/><path d="M645 365h-90"/><path d="M350 365h-95"/><path d="M165 300v-80"/></g>
- <g font-family="Arial, sans-serif" text-anchor="middle" font-size="24" font-weight="700" filter="url(#s)">
+ <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'" text-anchor="middle" font-size="24" font-weight="700" filter="url(#s)">
   <g><rect x="75" y="90" width="180" height="130" rx="18" fill="#fff"/><text x="165" y="164" fill="#251b32">Idea</text></g>
   <g><rect x="350" y="90" width="205" height="130" rx="18" fill="#fff"/><text x="452" y="164" fill="#251b32">Change</text></g>
   <g><rect x="645" y="90" width="205" height="130" rx="18" fill="#fff"/><text x="747" y="164" fill="#251b32">Review</text></g>

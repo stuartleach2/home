@@ -131,11 +131,40 @@ def exercise():
         yield root, page
 
 
+def check_typography(browser, css):
+    """Compare visible text against Bootstrap itself, including standalone pages."""
+    pages = [p for p in sorted(ROOT.rglob('*.html'))
+             if not set(p.relative_to(ROOT).parts) & {'node_modules', '.git'}
+             and p.stat().st_size and '<body' in p.read_text().lower()]
+    for width in (375, 1280):
+        page = browser.new_page(viewport={'width': width, 'height': 812})
+        page.route('https://**/*', lambda route: route.fulfill(body=css, content_type='text/css')
+                   if route.request.url.endswith('/bootstrap.min.css') else route.abort())
+        page.route('**/*', lambda route: route.abort() if route.request.resource_type in
+                   ('image', 'media', 'font') else route.fallback())
+        page.set_content('<body>Bootstrap</body>')
+        page.add_style_tag(content=css)
+        expected = page.evaluate('getComputedStyle(document.body).fontFamily')
+        for path in pages:
+            page.goto(path.as_uri())
+            different = page.evaluate("""expected => Array.from(document.body.querySelectorAll('*'))
+                .filter(e => !e.closest('pre,code,kbd,samp,svg,script,style,noscript')
+                    && e.getClientRects().length
+                    && (e.matches('input,select,textarea,button') ||
+                        Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim()))
+                    && getComputedStyle(e).fontFamily !== expected)
+                .slice(0,5).map(e => [e.tagName, e.className, getComputedStyle(e).fontFamily])""", expected)
+            assert not different, (path, width, different)
+        print('Checked typography on', len(pages), 'pages at', width)
+        page.close()
+
+
 def browser_check(root, article, css):
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as driver:
         browser = driver.chromium.launch()
+        check_typography(browser, css)
         for width in (375, 1280):
             page = browser.new_page(viewport={'width': width, 'height': 812})
             page.route('https://**/*', lambda route: route.abort())

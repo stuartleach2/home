@@ -24,7 +24,7 @@
     <rect x="180" y="1255" width="540" height="115" rx="18" fill="#fff"/>
     <rect x="180" y="1405" width="540" height="50" rx="18" fill="#241833"/>
   </g>
-  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#251b32">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'" text-anchor="middle" fill="#251b32">
     <g font-size="30" font-weight="700">
       <text x="450" y="102">Human</text><text x="450" y="260">ChatGPT</text>
       <text x="450" y="400">Define / refine the</text><text x="450" y="438">desired change</text>
