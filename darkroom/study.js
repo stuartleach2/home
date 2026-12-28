@@ -21,7 +21,6 @@
   }
   const presets = {
     neutral: {},
-    stuart: {brightness:-6, contrast:14},
     dusk: {brightness:-5, contrast:12, highlights:-12, shadows:8, saturation:-18, blue:60, gold:35, vignette:20},
     north: {brightness:3, contrast:-8, temperature:-14, saturation:-38, shadows:10, blue:17},
     mono: {mono:100, contrast:29, highlights:-16, vignette:33, grain:15},
@@ -61,9 +60,10 @@
     photo.style.transformOrigin = (x*100) + '% ' + (y*100) + '%';
     photo.style.transform = 'scale(' + zoom + ')';
     get('horizontal').disabled = get('vertical').disabled = zoom === 1;
-    const w = photo.naturalWidth / zoom, h = photo.naturalHeight / zoom;
-    ctx.drawImage(photo, x*(photo.naturalWidth-w), y*(photo.naturalHeight-h),
-                  w, h, 0, 0, edit.width, edit.height);
+    // srcset can make naturalWidth differ from the decoded pixel width.
+    // Draw the whole image with the same scale and origin as the published side.
+    ctx.drawImage(photo, x * (1-zoom) * edit.width, y * (1-zoom) * edit.height,
+                  zoom * edit.width, zoom * edit.height);
     base = ctx.getImageData(0, 0, edit.width, edit.height);
   }
 
@@ -157,7 +157,7 @@
     controls.forEach(input => { input.value = input.defaultValue; });
     split.value = 50;
     frame(false);
-    get('preset').value = 'stuart';
+    get('preset').value = 'neutral';
     showTool('light');
     compare();
     render();
