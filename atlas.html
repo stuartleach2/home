@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A World Through My Lens · Stuart Leach Photography</title>
+<link rel="stylesheet" href="atlas/atlas.css">
+<script defer src="atlas/atlas.js"></script>
+</head>
+<body>
+<header><a href="index.html">← Stuart Leach Photography</a><span>Photographic atlas</span></header>
+<main>
+<h1>A World Through My Lens</h1>
+<p class="intro">Places I’ve been. Things I’ve noticed. Stories I’ve brought home.</p>
+<div id="controls" hidden>
+<button id="prev" aria-label="Previous destination">←</button>
+<button id="play">▶ Play my journey</button>
+<button id="next" aria-label="Next destination">→</button>
+<select id="places" aria-label="Choose a destination"></select>
+</div>
+<div class="spread">
+<section id="sky" hidden aria-label="Interactive globe">
+<canvas aria-hidden="true"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div id="zoom"><button aria-label="Zoom out">−</button><button aria-label="Globe overview">◎</button><button aria-label="Zoom in">+</button></div>
+</section>
+<section id="stories" aria-live="polite" aria-label="Destinations">
+<article data-lat="38.30" data-lon="20.60">
+<img src="images/responsive/kefalonianconversations-taverna-color-800.webp" alt="Two people outside a blue-fronted taverna in Kefalonia">
+<small>Greece · Summer 2024</small><h2>Kefalonia</h2>
+<p>This website began on a sun lounger in Kefalonia, with an iPhone and a little help from ChatGPT.</p>
+<a href="galleryroom4.html">Kefalonian Conversations</a><a href="blogpost1.html">How it began</a><a href="blogpost3.html">Keeping Up with the Turtles</a><a href="blogpost5.html">Two years on</a>
+</article>
+<article data-lat="52.32" data-lon="1.67">
+<img loading="lazy" src="images/responsive/boats-boats1-800.webp" alt="A rowing boat alongside a larger hull and timber shed">
+<small>Suffolk · England</small><h2>Southwold</h2>
+<p>Take the colour out of the harbour and the curves of the boats come into their own.</p>
+<a href="galleryroom1.html">Southwold Harbour in black and white</a>
+</article>
+<article data-lat="52.15" data-lon="1.60">
+<img loading="lazy" src="images/responsive/suffolk-suffolk11-800.webp" alt="A dark hut beside the beach with the sea beyond">
+<small>East Anglia · England</small><h2>Suffolk Coast</h2>
+<p>A stretch of shingle at Aldeburgh and a rather stranger side of Suffolk, from Dunwich to Rendlesham Forest.</p>
+<a href="galleryroom2.html">Along the coast</a><a href="blogpost2.html">A Lovecraftian Holiday</a>
+</article>
+<article data-lat="54.31" data-lon="-2.00">
+<img loading="lazy" src="images/responsive/waterfalls-scale-haw-force-4a-800.webp" alt="Water spilling over a wooded ledge at Scale Haw Force">
+<small>North Yorkshire · England</small><h2>Yorkshire Dales</h2>
+<p>Three different ways for water to fall. Scale Haw Force, West Burton and Catrigg Force.</p>
+<a href="galleryroom3.html">Explore the waterfalls</a>
+</article>
+<article data-lat="67.60" data-lon="24.16">
+<img loading="lazy" src="images/responsive/aurora-img-3294-800.webp" alt="Green aurora above a snowy clearing in Finnish Lapland">
+<small>Finland · February 2026</small><h2>Äkäslompolo</h2>
+<p>The Northern Lights over Lapland, photographed on my iPhone. Stay for the quieter landscapes in daylight.</p>
+<a href="galleryroom5.html">Lapland Aurora</a><a href="blogpost4.html">Shooting on an iPhone</a>
+</article>
+<article data-lat="53.49" data-lon="-2.20">
+<img loading="lazy" src="images/responsive/music-gorillaz-img-3445-snapseedcopy-800.webp" alt="Damon Albarn performing with Gorillaz at Co-op Live">
+<small>England · Co-op Live</small><h2>Manchester</h2>
+<p>Gorillaz on stage, and a thread of Manchester music that takes me all the way back to my student days.</p>
+<a href="blogpost7.html">Gorillaz at Co-op Live</a><a href="blogpost6.html">Following the Wires Backwards</a>
+</article>
+<article data-lat="53.72" data-lon="-1.86">
+<img loading="lazy" src="images/responsive/music-belleandsebastian-belle-3734-800.webp" alt="Belle and Sebastian on stage at The Piece Hall">
+<small>West Yorkshire · England</small><h2>Halifax</h2>
+<p>A night at The Piece Hall with my daughter, Saint Etienne and Belle and Sebastian.</p>
+<a href="blogpost8.html">An evening at The Piece Hall</a>
+</article>
+<article data-lat="56.95" data-lon="24.11">
+<img loading="lazy" src="images/riga/IMG_4811.webp" alt="A solitary walker beside the snowy canal under twin lamps">
+<small>Latvia · December 2026</small><h2>Riga</h2>
+<p>It started with coffee, cake and culture. Somewhere between a snowy canal and a Saturday market, the city got under my skin.</p>
+<a href="blogpost9.html">Riga: A City That Remembers</a>
+</article>
+</section>
+</div>
+<footer>Locations are approximate · Coastlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> via QGIS · <a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
