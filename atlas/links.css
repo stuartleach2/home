@@ -1,0 +1,12 @@
+.atlas-link {
+  margin: 2.5rem auto; max-width: 36rem; padding: 1.25rem;
+  background: #f6f3fa; color: #372856; text-align: center;
+  border-radius: .75rem; line-height: 1.5;
+}
+.atlas-link strong, .atlas-link > span { display: block; }
+.atlas-link > span { font-size: .9rem; color: #625770; }
+.atlas-link a {
+  display: inline-block; padding: .75rem .25rem; color: #5b339b;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.atlas-link a:hover { color: #321763; }

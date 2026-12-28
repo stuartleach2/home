@@ -13,7 +13,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3 -m pip install playwright
+          python3 -m pip install playwright lxml
+          npm install --prefix layout --ignore-scripts bootstrap@4.5.2 jquery@3.5.1
           python3 -m playwright install --with-deps chromium
           python3 _tests/atlas.py
       - uses: actions/upload-artifact@v4
