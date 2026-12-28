@@ -1,0 +1,24 @@
+name: Atlas preview
+on:
+  pull_request:
+    paths: ['atlas.html', 'atlas/**', '.github/workflows/atlas.yml', '_tests/atlas.py']
+permissions:
+  contents: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 _tests/atlas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-previews
+          path: atlas-*.png
+          retention-days: 7
