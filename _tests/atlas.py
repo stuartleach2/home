@@ -74,6 +74,8 @@ with sync_playwright() as driver:
                       Path('layout/node_modules/bootstrap/dist/css/bootstrap.min.css').read_text())
         page.add_script_tag(path='layout/node_modules/jquery/dist/jquery.min.js')
         page.add_script_tag(path='layout/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js')
+        assert page.locator(".atlas-feature h2, .atlas-feature p").evaluate_all(
+            "nodes => nodes.length === 3 && nodes.every(el => getComputedStyle(el).color === 'rgb(255, 255, 255)')")
         preview = page.locator('.atlas-feature img')
         preview.scroll_into_view_if_needed()
         preview.evaluate('img => img.decode()')
