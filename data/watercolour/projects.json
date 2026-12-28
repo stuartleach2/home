@@ -1,0 +1,82 @@
+{
+  "palette": {
+    "1": "White",
+    "2": "Lemon Yellow",
+    "3": "Gamboge",
+    "4": "Orange",
+    "5": "Orange Red",
+    "6": "Cadmium Red",
+    "7": "Permanent Red",
+    "8": "Rose Red",
+    "9": "Magenta",
+    "10": "Deep Magenta",
+    "11": "Lavender Purple",
+    "12": "Purple",
+    "13": "Cobalt Sky Blue",
+    "14": "Cobalt Blue",
+    "15": "Ultramarine Deep",
+    "16": "Ocean Blue",
+    "17": "Prussian Blue",
+    "18": "Indigo",
+    "19": "Yellow Green",
+    "20": "Permanent Green",
+    "21": "Sap Green",
+    "22": "Hooker’s Green",
+    "23": "Viridian",
+    "24": "Olive Green",
+    "25": "Yellow Ochre",
+    "26": "Indian Red",
+    "27": "Light Red",
+    "28": "Bright Red",
+    "29": "Burnt Sienna",
+    "30": "Burnt Umber",
+    "31": "Raw Umber",
+    "32": "Raw Ochre",
+    "33": "Slate Grey",
+    "34": "Van Dyck Brown",
+    "35": "Payne’s Grey",
+    "36": "Ivory Black"
+  },
+  "paletteName": "Fuumuui Travel Edition",
+  "requiredAssets": [
+    "photograph",
+    "watercolour",
+    "instructionsA4",
+    "numbered",
+    "outline",
+    "travelPNG",
+    "travelPDF"
+  ],
+  "projects": [
+    {
+      "id": "SLW-001",
+      "title": "Morning on Lake Annecy",
+      "published": false,
+      "travelV2PageMm": [
+        127.8,
+        88.2
+      ],
+      "assets": {}
+    },
+    {
+      "id": "SLW-002",
+      "title": "Scale Haw Force",
+      "published": false,
+      "travelV2PageMm": [
+        130,
+        86.7
+      ],
+      "assets": {}
+    },
+    {
+      "id": "SLW-003",
+      "title": "Kaminia Beach at Sunset",
+      "published": false,
+      "travelV2PageMm": [
+        130,
+        86.7
+      ],
+      "assets": {}
+    }
+  ]
+}
