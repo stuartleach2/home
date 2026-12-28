@@ -43,7 +43,9 @@
   byId('stories').addEventListener('focusin', pause);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   motion.addEventListener('change', () => { pause(); globe?.overview(); });
-  select(0);
+  const place = new URLSearchParams(location.search).get('place');
+  const initial = stops.findIndex(stop => stop.article.dataset.place === place);
+  select(initial < 0 ? 0 : initial);
 
   // The articles and tour controls work independently of GPU support.
   const land = new Image();
@@ -54,7 +56,8 @@
       globe = makeGlobe(gl);
       sky.hidden = false;
       document.body.classList.add('mapped');
-      globe.overview();
+      if (initial >= 0 || index !== 0 || timer !== null) globe.fly(stops[index]);
+      else globe.overview();
     } catch (error) {
       console.warn('Globe unavailable', error);
       fallback();

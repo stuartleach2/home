@@ -128,6 +128,25 @@
     }
 
     .section-pad { padding: 44px 0; }
+    .atlas-feature {
+      display: flex; align-items: center; gap: 5%; padding: 2rem 5%;
+      background: #0c1120; border-radius: 1rem; color: white;
+    }
+    .atlas-feature img {
+      width: 34%; height: auto; border-radius: 50%;
+      box-shadow: 0 0 28px rgba(124, 115, 222, .32);
+    }
+    .atlas-feature h2, .atlas-feature p { color: #fff; }
+    .atlas-feature h2 { font-family: Georgia, serif; }
+    .atlas-feature em { color: #efcf9c; }
+    @media (prefers-reduced-motion: no-preference) {
+      .atlas-feature.aos-animate img { animation: atlas-glow 2.5s ease-in-out; }
+      @keyframes atlas-glow { 50% { box-shadow: 0 0 54px rgba(151, 138, 255, .58); } }
+    }
+    @media (max-width: 767px) {
+      .atlas-feature { flex-direction: column; text-align: center; }
+      .atlas-feature img { width: min(76%, 260px); margin-bottom: 1.5rem; }
+    }
 
     .eyebrow {
       letter-spacing: 0.08em;
@@ -303,6 +322,7 @@
       <ul class="navbar-nav ml-auto">
         <li class="nav-item"><a aria-current="page" class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
         <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="tech.html">Learning</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
@@ -367,6 +387,18 @@
               <p>Kefalonian details, travel memories, and quiet scenes found along the way.</p>
             </div>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-pad" aria-labelledby="atlas-title">
+      <div class="atlas-feature" data-aos="fade-up">
+        <img src="atlas/preview.webp" alt="" loading="lazy" decoding="async" width="564" height="564">
+        <div>
+          <h2 id="atlas-title">A World Through My Lens</h2>
+          <p><em>Places I’ve been. Things I’ve noticed. Stories I’ve brought home.</em></p>
+          <p>Follow the photographs from the harbours of Kefalonia to the Northern Lights of Finnish Lapland, or pick a place on the globe and start there.</p>
+          <a class="btn btn-light" href="atlas.html">Explore the Atlas <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
