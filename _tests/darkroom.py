@@ -76,6 +76,7 @@ with sync_playwright() as driver:
         assert not errors, errors
         page.goto(url.replace('darkroom.html','darkroom/camera.html'))
         expect(page.locator('#preview')).to_be_visible()
+        expect(page.locator('#loading')).to_be_hidden()
         expect(page.locator('#ev')).to_have_text('0 EV')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=f'darkroom-lab-{width}.png', full_page=True)

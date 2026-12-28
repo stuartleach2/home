@@ -31,7 +31,7 @@
       water[p] = clamp(edge/20)*clamp((base.data[p*4+2]-60)/120);
     }
     $('loading').hidden = true;
-    document.querySelectorAll('[hidden]').forEach(el => el.hidden=false);
+    document.querySelectorAll('#preview, .panel, .exercises, #challenge').forEach(el => el.hidden=false);
     update();
   }
   // Two separable box passes approximate defocus. Use the full image on iOS too.
