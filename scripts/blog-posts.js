@@ -1,5 +1,61 @@
 window.blogPosts = [
     {
+        "title": "The Mother and the Black Dog",
+        "url": "blogpost10.html",
+        "image": "images/riga/IMG_4937.jpeg",
+        "imageWidth": 1536,
+        "imageHeight": 1152,
+        "imageAlt": "A woman in white bends over a child in Janis Rozentāls’ painting Death",
+        "excerpt": "How an evening watching Uncanny took me from a painting in Riga to a black dog on the Suffolk coast.",
+        "tags": [
+            "Riga",
+            "Daugava",
+            "Nāve",
+            "Black Shuck",
+            "Suffolk",
+            "Uncanny",
+            "Rozentāls",
+            "The Unseen",
+            "Lovecraft"
+        ],
+        "posted": "December 2026",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "Folklore",
+            "Photography",
+            "Reflections"
+        ]
+    },
+    {
+        "title": "The Bells Beneath the Water",
+        "url": "blogpost11.html",
+        "image": "images/riga/IMG_4951.webp",
+        "imageWidth": 1536,
+        "imageHeight": 863,
+        "imageAlt": "The illuminated National Library of Latvia reflected in the Daugava at night",
+        "excerpt": "A Latvian choir, a castle at the bottom of a lake and the sound you might hear on Dunwich beach.",
+        "tags": [
+            "Gaismas pils",
+            "Dunwich",
+            "Suffolk",
+            "Riga",
+            "Castle of Light",
+            "Jāzeps Vītols",
+            "The Unseen",
+            "Lovecraft"
+        ],
+        "posted": "December 2026",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "Folklore",
+            "Photography",
+            "Reflections",
+            "Music"
+        ]
+    },
+    {
         title: "Riga: A City That Remembers",
         url: "blogpost9.html",
         image: "images/riga/IMG_4811.webp",
