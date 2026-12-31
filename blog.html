@@ -51,6 +51,41 @@
         .navbar-custom {
             background-color: #6f42c1; /* Purple background for navbar */
         }
+        .blog-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .blog-categories li {
+            max-width: 100%;
+        }
+        .blog-categories a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            max-width: 100%;
+            padding: .45rem .85rem;
+            border: 1px solid #d9ccef;
+            border-radius: 1.5rem;
+            background: #faf8ff;
+            color: #563298;
+            font-size: .9375rem;
+            overflow-wrap: anywhere;
+        }
+        .blog-categories a:hover {
+            background: #eee6ff;
+            border-color: #6f42c1;
+        }
+        .blog-categories a[aria-current="true"] {
+            background: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+            text-decoration: none;
+        }
+        .blog-categories a:focus-visible {
+            outline: 3px solid #45217c;
+            outline-offset: 2px;
+        }
         .sticky-top {
             z-index: 1000; /* Ensure it stays above other content */
         }
@@ -149,46 +184,18 @@
                     <div class="card my-4">
                         <h2 class="h5 card-header">Categories</h2>
                         <div class="card-body">
-                            <ul class="list-unstyled mb-3">
-                                <li>
-                                    <a href="blog.html" data-blog-category="">All Posts</a>
-                                </li>
+                            <ul class="blog-categories list-unstyled mb-0">
+                                <li><a href="blog.html" data-blog-category="">All Posts</a></li>
+                                <li><a href="blog.html?category=Photography" data-blog-category="Photography">Photography</a></li>
+                                <li><a href="blog.html?category=Travel" data-blog-category="Travel">Travel</a></li>
+                                <li><a href="blog.html?category=Architecture" data-blog-category="Architecture">Architecture</a></li>
+                                <li><a href="blog.html?category=Technology" data-blog-category="Technology">Technology</a></li>
+                                <li><a href="blog.html?category=Reading" data-blog-category="Reading">Reading</a></li>
+                                <li><a href="blog.html?category=Music" data-blog-category="Music">Music</a></li>
+                                <li><a href="blog.html?category=Folklore" data-blog-category="Folklore">Folklore</a></li>
+                                <li><a href="blog.html?category=Reflections" data-blog-category="Reflections">Reflections</a></li>
+                                <li><a href="blog.html?category=A%20Taste%20of%20Somewhere" data-blog-category="A Taste of Somewhere">A Taste of Somewhere</a></li>
                             </ul>
-                            <div class="row">
-                                <div class="col-lg-6">
-                                    <ul class="list-unstyled mb-0">
-                                        <li>
-                                            <a href="blog.html?category=Photography" data-blog-category="Photography">Photography</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Travel" data-blog-category="Travel">Travel</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Architecture" data-blog-category="Architecture">Architecture</a>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-6">
-                                    <ul class="list-unstyled mb-0">
-                                        <li>
-                                            <a href="blog.html?category=Technology" data-blog-category="Technology">Technology</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Reading" data-blog-category="Reading">Reading</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Music" data-blog-category="Music">Music</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Folklore" data-blog-category="Folklore">Folklore</a>
-                                        </li>
-                                        <li>
-                                            <a href="blog.html?category=Reflections" data-blog-category="Reflections">Reflections</a>
-                                            <a href="blog.html?category=A%20Taste%20of%20Somewhere" data-blog-category="A Taste of Somewhere">A Taste of Somewhere</a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
