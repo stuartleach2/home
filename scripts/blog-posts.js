@@ -1,5 +1,31 @@
 window.blogPosts = [
     {
+        "title": "Skābeņu zupa – A little bit of Riga in Harrogate",
+        "url": "blogpost12.html",
+        "image": "images/taste-riga/5085.webp",
+        "imageWidth": 1150,
+        "imageHeight": 1150,
+        "imageAlt": "The finished broth with strands of beef, carrot, potato and sorrel in a white bowl",
+        "excerpt": "Somewhere between a restaurant in Latvia and a saucepan in North Yorkshire, the bay leaf was reinstated.",
+        "tags": [
+            "A Taste of Somewhere",
+            "Riga",
+            "Harrogate",
+            "Sowa",
+            "Milda",
+            "sorrel soup",
+            "Latvia"
+        ],
+        "posted": "December 2026",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "A Taste of Somewhere",
+            "Travel",
+            "Photography"
+        ]
+    },
+    {
         "title": "The Mother and the Black Dog",
         "url": "blogpost10.html",
         "image": "images/riga/IMG_4937.jpeg",
