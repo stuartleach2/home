@@ -1,5 +1,31 @@
 window.blogPosts = [
     {
+        "title": "What If We Never Left the Garden?",
+        "url": "blogpost13.html",
+        "image": "images/responsive/waterfalls-scale-haw-force-4a-800.webp",
+        "imageWidth": 800,
+        "imageHeight": 800,
+        "imageAlt": "Water cascading over a wooded ledge at Scale Haw Force",
+        "excerpt": "A hermit on Cannock Chase, two photographs of ice fishermen and what I might do with a Friday to myself.",
+        "tags": [
+            "Cannock Chase",
+            "Hermit",
+            "AI",
+            "Lean",
+            "Riga",
+            "Todmorden",
+            "Doughnut Economics",
+            "New Year"
+        ],
+        "posted": "January 2027",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "Reflections",
+            "Photography"
+        ]
+    },
+    {
         "title": "Skābeņu zupa – A little bit of Riga in Harrogate",
         "url": "blogpost12.html",
         "image": "images/taste-riga/5085.webp",
