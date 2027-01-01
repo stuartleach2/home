@@ -1,7 +1,7 @@
 window.blogPosts = [
     {
         "title": "What If We Never Left the Garden?",
-        "url": "blogpost12.html",
+        "url": "blogpost13.html",
         "image": "images/responsive/waterfalls-scale-haw-force-4a-800.webp",
         "imageWidth": 800,
         "imageHeight": 800,
@@ -22,6 +22,32 @@ window.blogPosts = [
         "authorUrl": "about.html",
         "categories": [
             "Reflections",
+            "Photography"
+        ]
+    },
+    {
+        "title": "Skābeņu zupa – A little bit of Riga in Harrogate",
+        "url": "blogpost12.html",
+        "image": "images/taste-riga/5085.webp",
+        "imageWidth": 1150,
+        "imageHeight": 1150,
+        "imageAlt": "The finished broth with strands of beef, carrot, potato and sorrel in a white bowl",
+        "excerpt": "Somewhere between a restaurant in Latvia and a saucepan in North Yorkshire, the bay leaf was reinstated.",
+        "tags": [
+            "A Taste of Somewhere",
+            "Riga",
+            "Harrogate",
+            "Sowa",
+            "Milda",
+            "sorrel soup",
+            "Latvia"
+        ],
+        "posted": "December 2026",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "A Taste of Somewhere",
+            "Travel",
             "Photography"
         ]
     },

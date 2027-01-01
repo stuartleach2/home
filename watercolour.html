@@ -105,6 +105,21 @@
     a{ color: var(--brand-purple); }
     a:hover{ color: #5b34a3; }
 
+
+    #tin{background:#f6f4fa;border:1px solid #ded8ea;border-radius:16px;margin:1.6rem 0;padding:clamp(10px,3vw,24px);font-size:1rem;line-height:1.45}
+    #tin h3{font-size:1.3rem;font-weight:650;margin:0 0 .4rem}
+    #tin p{margin:0 0 .75rem}
+    #tin label{display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
+    #tin input{width:20px;height:20px;accent-color:var(--brand-purple)}
+    #pans{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,1vw,10px);margin:.4rem 0 1rem}
+    #pans button{background:linear-gradient(155deg,transparent 40%,#ffffff55),var(--paint);border:1px solid #21193433;border-radius:8px;padding:0;min-height:44px;height:clamp(44px,10vw,64px);cursor:pointer}
+    #pans span{display:inline-block;background:#fffffff2;color:#231e30;border-radius:50%;width:1.65rem;font-family:inherit;font-weight:700;font-size:.9rem;line-height:1.65rem}
+    #pans [aria-pressed=true]{box-shadow:inset 0 0 0 2px white,0 0 0 2px #422579}
+    #pans button:focus-visible{outline:3px dashed #181228;outline-offset:2px}
+    #tin output{display:block;background:white;border-radius:10px;padding:1rem}
+    #tin strong{display:block;font-size:1.1rem}
+    #tin .wash{display:block;height:24px;border-radius:5px;margin:.5rem 0;border:1px solid #28203618;background:linear-gradient(100deg,var(--paint),#fff)}
+    #tin small{display:block;margin-top:.7rem;color:#504860;font-size:.86rem}
   </style>
   <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
@@ -169,6 +184,94 @@
       <div class="copy">
         <h2>Thirty-six colours and a pencil</h2>
         <p>I numbered the colours in my Fuumuui travel set from 1 to 36. That way, when I come back to a different photograph, 21 will still be Sap Green. In the numbered drawing you can see 19, 20 and 21 amongst the trees. In my tin that gives me Yellow Green, Permanent Green and Sap Green.</p>
+        <section id="tin" hidden aria-labelledby="tin-title">
+          <h3 id="tin-title">My Fuumuui travel palette</h3>
+          <p>Choose a number to see the paint and a mixing idea. The colours follow the rows on my card.</p>
+          <label><input type="checkbox" id="lake-only"> Show only the three colours for Lake Annecy</label>
+          <div id="pans" role="group" aria-label="Paint numbers"></div>
+          <output aria-live="polite" aria-atomic="true"></output>
+          <small>Screen colours are approximate. Try a wash on a scrap of your paper and let it dry before you compare.</small>
+        </section>
+        <script>
+          (() => {
+            const paints = [["White", "fffef5", "Leave the paper bare for bright reflections. Try a dab of white in 14 for a softer, milkier blue."],
+              ["Lemon Yellow", "f7e43a", "Add a trace of 13 for the fresh green of new leaves."],
+              ["Gamboge", "f6b823", "Warm a patch of late afternoon sky with a thin wash, then touch in 4 along the horizon."],
+              ["Orange", "f48924", "For a tiled roof in sunlight, soften the orange with a little 14."],
+              ["Orange Red", "ed5925", "Try a narrow stroke for the buoy. Add 25 to take the edge off the red."],
+              ["Cadmium Red", "e53829", "Mix with 3 for a warm red that stands out against a blue lake."],
+              ["Permanent Red", "ca253d", "Add a touch of 21 for the shaded side of a red door."],
+              ["Rose Red", "df4067", "Float a little rose into a damp wash of 13 for evening clouds."],
+              ["Magenta", "bd236b", "Mix with 15 to explore violets for the distant hills."],
+              ["Deep Magenta", "8d2055", "Try a small amount in 18 for a deep plum shadow."],
+              ["Lavender Purple", "9984c5", "Dilute for mist over the ridge. Add a little 14 for the next ridge forward."],
+              ["Purple", "693c99", "Touch 25 into a puddle of purple for a quieter rock shadow."],
+              ["Cobalt Sky Blue", "64bce4", "Start at the top of the sky and add clean water as you approach the ridge."],
+              ["Cobalt Blue", "3079c1", "Mix with a little 29 for a soft grey beneath a cloud."],
+              ["Ultramarine Deep", "344ca4", "Try equal brushfuls of blue and 29, then vary the balance for cool and warm stone."],
+              ["Ocean Blue", "078eca", "Add a touch of 21 for the lake. Pull the brush sideways and leave slivers of paper showing."],
+              ["Prussian Blue", "174a73", "Add a tiny amount to 24 for dark pines near the shore."],
+              ["Indigo", "28395d", "Mix with 30 for the darkest gaps between trees."],
+              ["Yellow Green", "9ec741", "Dab onto the sunlit edge of a tree while a wash of 21 is still damp."],
+              ["Permanent Green", "299650", "Try a little 25 in the green to soften a bright bank of grass."],
+              ["Sap Green", "659039", "Lay in the hillside as one shape. While it’s damp, touch in 16 along the water’s edge."],
+              ["Hooker’s Green", "246047", "Mix with 29 for the shaded underside of a canopy."],
+              ["Viridian", "138878", "Dilute with plenty of water and add 13 for the shallows near the shore."],
+              ["Olive Green", "798239", "Warm with 3 for dry grass on the hillside."],
+              ["Yellow Ochre", "d7a243", "Add a little 29 for sunlit stone on the lakeside house."],
+              ["Indian Red", "a34e43", "Mix with 15 for the cool side of a brick wall."],
+              ["Light Red", "c76747", "Thin with water for pale terracotta. Add 30 beneath the eaves."],
+              ["Bright Red", "db4030", "Try one small accent against a wash of 23. Mix the two separately to find a muted brown."],
+              ["Burnt Sienna", "ae562e", "Drop a little into 15 for broken grey reflections beneath the rocks."],
+              ["Burnt Umber", "704531", "Add 18 for dark tree trunks. Let a few strokes run into the wet foliage."],
+              ["Raw Umber", "897045", "Try a wash with 14 for weathered timber along the shore."],
+              ["Raw Ochre", "c08c39", "Add a little 24 for a strip of dry reeds beside the lake."],
+              ["Slate Grey", "888997", "Tint with 13 for distant rock faces seen through haze."],
+              ["Van Dyck Brown", "49362f", "Mix with 21 for deep shadows where the trees meet the bank."],
+              ["Payne’s Grey", "405063", "Use a watery wash for cloud shadows. Add 15 for a cooler storm cloud."],
+              ["Ivory Black", "28272b", "Try the two paddleboarders with a fine brush. Compare with a dark mix of 15 and 30."]];
+            const tin = document.getElementById('tin');
+            const pans = tin.querySelector('#pans');
+            const filter = tin.querySelector('input');
+            const note = tin.querySelector('output');
+            const lake = [13, 16, 21];
+            function select(number) {
+              const [name, colour, tip] = paints[number - 1];
+              for (const pan of pans.children) {
+                pan.setAttribute('aria-pressed', String(Number(pan.value) === number));
+              }
+              note.style.setProperty('--paint', '#' + colour);
+              const title = document.createElement('strong');
+              title.textContent = number + ' · ' + name;
+              const wash = document.createElement('span');
+              wash.className = 'wash';
+              const advice = tip.replace(/\b[0-9]+\b/g, n => n + ' (' + paints[n - 1][0] + ')');
+              note.replaceChildren(title, wash, advice);
+            }
+            paints.forEach(([name, colour], index) => {
+              const number = index + 1;
+              const pan = document.createElement('button');
+              pan.type = 'button';
+              pan.value = number;
+              pan.title = number + ' · ' + name;
+              pan.setAttribute('aria-label', pan.title);
+              pan.style.setProperty('--paint', '#' + colour);
+              pan.appendChild(document.createElement('span')).textContent = number;
+              pan.addEventListener('click', () => select(number));
+              pans.appendChild(pan);
+            });
+            function showPaints() {
+              for (const pan of pans.children) {
+                pan.hidden = filter.checked && !lake.includes(Number(pan.value));
+              }
+              if (pans.querySelector('[aria-pressed=true]').hidden) select(13);
+            }
+            filter.addEventListener('change', showPaints);
+            select(21);
+            showPaints();
+            tin.hidden = false;
+          })();
+        </script>
         <p>It’s quite possible to spend ages working out which of three greens to use for a tree you could happily have left out in the first place. So here’s a smaller experiment.</p>
         <aside class="exercise" aria-labelledby="exercise">
           <h2 id="exercise">A lake in three colours</h2>
@@ -197,3 +300,4 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
+
