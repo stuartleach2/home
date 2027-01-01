@@ -1,5 +1,28 @@
 window.blogPosts = [
     {
+        "title": "My Mother's Mince Pies",
+        "url": "blogpost14.html",
+        "image": "images/mince-pies/pies.webp",
+        "imageWidth": 1152,
+        "imageHeight": 1536,
+        "imageAlt": "A plate of sugar-topped mince pies beside a framed Christmas photograph",
+        "excerpt": "The objective was never to make the perfect mince pie. It was to make hers.",
+        "tags": [
+            "A Taste of Somewhere",
+            "Christmas",
+            "Harrogate",
+            "Mince pies",
+            "Family"
+        ],
+        "posted": "January 2027",
+        "author": "Stuart Leach",
+        "authorUrl": "about.html",
+        "categories": [
+            "A Taste of Somewhere",
+            "Reflections"
+        ]
+    },
+    {
         "title": "What If We Never Left the Garden?",
         "url": "blogpost13.html",
         "image": "images/responsive/waterfalls-scale-haw-force-4a-800.webp",
