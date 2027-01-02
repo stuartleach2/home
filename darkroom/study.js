@@ -130,7 +130,7 @@
     compare();
   }
   function frame(tall) {
-    if (get('print').classList.contains('tall') === tall) return;
+    if (!get('portrait') || get('print').classList.contains('tall') === tall) return;
     edit.hidden = get('line').hidden = true;
     get('print').classList.toggle('tall', tall);
     get('portrait').setAttribute('aria-pressed', String(tall));
@@ -142,8 +142,10 @@
     if (get('print').classList.contains('tall')) frame(false);
     else get('hint').textContent = 'The photograph could not load. Please reload the page.';
   };
-  get('portrait').onclick = () => frame(true);
-  get('square').onclick = () => frame(false);
+  if (get('portrait') && get('square')) {
+    get('portrait').onclick = () => frame(true);
+    get('square').onclick = () => frame(false);
+  }
   split.oninput = compare;
   get('full').onclick = () => { split.value = split.value === '0' ? 50 : 0; compare(); };
   controls.forEach(input => {

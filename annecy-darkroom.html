@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Morning on Lake Annecy · The Digital Darkroom · Stuart Leach Photography</title>
+<link rel="stylesheet" href="dist/css/styles.css">
+<link rel="stylesheet" href="darkroom/style.css">
+<script defer src="darkroom/study.js?v=3"></script>
+<style>
+.stage,.print{aspect-ratio:4/3}
+.stage{max-width:min(100%,96vh)}
+@media(max-width:800px){.stage{max-width:min(100%,53vh,53svh)}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Stuart Leach Photography</a><span>Digital Darkroom</span></header>
+<main>
+<p class="eyebrow">Digital Darkroom &nbsp; / &nbsp; France</p>
+<h1>Morning on Lake Annecy</h1>
+<p class="intro">July 2026 &nbsp; · &nbsp; <a href="watercolour.html#annecy">Back to the watercolour study</a></p>
+<aside class="reflection"><h2>What would you leave white?</h2>
+<p>Try the Soft watercolour setting and slide across the lake. Can you still pick out the little white house? Look for the narrow streaks of light on the water that you might leave as bare paper.</p></aside>
+<div class="bench">
+<section class="viewer" aria-label="Compare the photograph">
+<div class="stage">
+<div class="print" id="print">
+<div class="crop"><img id="source" alt="Lake Annecy beneath a wooded hillside, with two paddleboarders near the white house" width="1200" height="900" src="images/watercolour/annecy-lake.webp"></div>
+<canvas id="edit" hidden aria-hidden="true"></canvas>
+<div id="line" hidden aria-hidden="true"></div>
+<input hidden type="range" min="0" max="100" value="50" id="split" aria-label="Percentage showing the published photograph">
+</div>
+</div>
+<div class="legend" hidden><span>Published</span><span>Your edit</span></div>
+<div class="switch actions" hidden><button id="full">Show full edit</button><button id="reset">Reset study</button></div>
+<p id="hint">Morning on Lake Annecy, as published.</p>
+</section>
+<section class="panel" aria-label="Editing controls" hidden>
+<label for="preset">Starting point</label>
+<select id="preset">
+<option value="neutral" selected>As published</option>
+<option value="dusk">Blue hour · blue &amp; yellow</option>
+<option value="north">Scandinavian stillness</option>
+<option value="mono">Dramatic monochrome</option>
+<option value="wash">Soft watercolour</option>
+<option value="custom" disabled>Custom edit</option>
+</select>
+<div class="tools" role="group" aria-label="Editing tools">
+<button aria-pressed="true" aria-controls="light">Light</button>
+<button aria-pressed="false" aria-controls="tone">Blue &amp; yellow</button>
+<button aria-pressed="false" aria-controls="colour">Colour</button>
+<button aria-pressed="false" aria-controls="finish">Finish</button>
+<button aria-pressed="false" aria-controls="framing">Crop</button>
+</div>
+<fieldset id="light"><legend>Light and shade</legend>
+<label for="brightness">Brightness <output id="brightnessOut" for="brightness"></output></label>
+<input type="range" id="brightness" min="-50" max="50" value="0">
+<label for="contrast">Contrast <output id="contrastOut" for="contrast"></output></label>
+<input type="range" id="contrast" min="-50" max="50" value="0">
+<label for="highlights">Highlights <output id="highlightsOut" for="highlights"></output></label>
+<input type="range" id="highlights" min="-50" max="50" value="0">
+<label for="shadows">Shadows <output id="shadowsOut" for="shadows"></output></label>
+<input type="range" id="shadows" min="-50" max="50" value="0">
+
+<p>Watch the water as you lower the highlights. You can soften bright tones, but detail lost to pure white stays lost.</p>
+</fieldset>
+<fieldset id="tone" hidden><legend>Blue shadows, yellow light</legend>
+<div class="lesson"><div class="wheel" aria-label="Opposite blue and yellow hues on an RGB colour wheel" role="img"></div>
+<p>Blue and yellow sit opposite each other on this wheel. Cool the shaded hillside, then bring a little warmth back to the sunlit leaves.</p></div>
+<button id="tryDusk">Try Blue hour</button>
+<label for="blue">Blue in the shadows <output id="blueOut" for="blue"></output></label>
+<input type="range" id="blue" min="0" max="100" value="0">
+<label for="gold">Yellow in the highlights <output id="goldOut" for="gold"></output></label>
+<input type="range" id="gold" min="0" max="100" value="0">
+<label for="balance">Cool / warm balance <output id="balanceOut" for="balance"></output></label>
+<input type="range" id="balance" min="-50" max="50" value="0">
+
+<p>Move left to spread blue into the midtones or right to favour yellow. Pull yellow back if the white house turns cream.</p>
+</fieldset>
+<fieldset id="colour" hidden><legend>Colour</legend>
+<label for="temperature">Temperature <output id="temperatureOut" for="temperature"></output></label>
+<input type="range" id="temperature" min="-50" max="50" value="0">
+<label for="saturation">Saturation <output id="saturationOut" for="saturation"></output></label>
+<input type="range" id="saturation" min="-100" max="100" value="0">
+<label for="mono">Black and white <output id="monoOut" for="mono"></output></label>
+<input type="range" id="mono" min="0" max="100" value="0">
+
+<p>Temperature shifts the whole scene. Blue and yellow target different tones. Black and white removes colour from the finished edit.</p>
+</fieldset>
+<fieldset id="finish" hidden><legend>Finishing touches</legend>
+<label for="vignette">Vignette <output id="vignetteOut" for="vignette"></output></label>
+<input type="range" id="vignette" min="0" max="100" value="0">
+<label for="grain">Grain <output id="grainOut" for="grain"></output></label>
+<input type="range" id="grain" min="0" max="100" value="0">
+
+<p>Darken the corners to lead the eye towards the house. Add a little grain and look at the smoother areas of water.</p>
+</fieldset>
+<fieldset id="framing" hidden><legend>Reframe the lake</legend>
+
+<label for="zoom">Zoom <output id="zoomOut" for="zoom"></output></label>
+<input type="range" id="zoom" min="100" max="200" value="100">
+<label for="horizontal">Left / right <output id="horizontalOut" for="horizontal"></output></label>
+<input type="range" id="horizontal" min="-50" max="50" value="0">
+<label for="vertical">Up / down <output id="verticalOut" for="vertical"></output></label>
+<input type="range" id="vertical" min="-50" max="50" value="0">
+
+<p>Zoom in to reposition the crop. Both sides move together so you can compare the same detail.</p>
+</fieldset>
+<canvas id="hist" width="512" height="108" aria-label="Brightness distribution of the edited image"></canvas>
+<div class="legend"><span>Shadows</span><span>Highlights</span></div>
+</section>
+</div>
+<section class="notes">
+<h2>Two tiny pencil marks</h2>
+<p>Zoom in just to the right of the house and look for the two paddleboarders. Reset the study and see how quickly you can find them again. Would you put them in your painting?</p>
+<p>Your adjustments stay in this browser tab. The painting exercise uses the published photograph.</p>
+<a href="watercolour.html#exercise">Try the three-colour exercise →</a>
+<a href="watercolour.html#mix">Mix the colours of the lake →</a>
+</section>
+</main>
+<footer><a href="privacy.html">Privacy</a></footer>
+</body>
+</html>
