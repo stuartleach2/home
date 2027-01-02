@@ -11,3 +11,8 @@ When Stuart says “let’s do what we did with Riga”, follow this process. St
 7. Open a focused pull request with a short summary, checks and any limitations. Wait for Stuart’s explicit merge instruction. After deployment verify the live URL and images. Offer short LinkedIn and Instagram copy suited to the story. Never post externally without permission.
 
 For a photographic story, suggest a suitable Atlas stop when the location is public. Use the optional atlas field described in README.md to connect the article in both directions. Reuse existing stops, confirm new approximate locations with Stuart and omit the field for private or unrelated pieces.
+
+## How we work together
+
+- Teach DevOps and development best practices as we work. Explain one relevant decision in plain English, why it matters and how we can check the result. Keep the lesson proportionate to the task and handle the technical steps for Stuart.
+- When planning each week, reserve about 10% of development time for reducing technical debt. Prioritise recurring problems and work that will prevent rework in upcoming lessons. Track deferred items and keep unrelated maintenance separate from feature changes.
