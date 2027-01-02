@@ -120,6 +120,17 @@
     #tin strong{display:block;font-size:1.1rem}
     #tin .wash{display:block;height:24px;border-radius:5px;margin:.5rem 0;border:1px solid #28203618;background:linear-gradient(100deg,var(--paint),#fff)}
     #tin small{display:block;margin-top:.7rem;color:#504860;font-size:.86rem}
+      #mix img{width:100%;height:auto;border:1px solid #ccd9d7;border-radius:8px}
+    #mix small{display:block;line-height:1.5;margin-top:.6rem}
+    .mix-card{background:#edf5f4;border-radius:16px;padding:clamp(1rem,4vw,1.6rem);margin:1.4rem 0}
+    #mix select,#mix input{display:block;width:100%;accent-color:#236c70}
+    #mix select{padding:.6rem;background:white;color:#213c46;border:1px solid #67868a;border-radius:9px;font-size:1rem}
+    #recipe{margin:1rem 0}
+    #mix input{height:32px}
+    #mix .samples{display:flex;gap:12px;margin:1rem 0;font-size:.95rem}
+    #mix .samples span{flex:1}
+    #mix .samples span:before{content:"";display:block;height:64px;border-radius:9px;background:var(--sample);border:1px solid #0002}
+    #mix .samples span+span:before{background:linear-gradient(rgb(255 255 255 / var(--water)),rgb(255 255 255 / var(--water))),linear-gradient(105deg,var(--base),var(--blend))}
   </style>
   <link rel="stylesheet" href="dist/css/accessibility.css">
 </head>
@@ -169,7 +180,7 @@
         <p>Without them, how easy is it to judge the height of those trees? And how much of the sense of a summer morning goes with them?</p>
         <h2>What happened to the house?</h2>
         <p>I wanted a drawing I could follow with a small travel set of watercolours. We tried dividing the photograph into numbered shapes and then making a plain outline so I could choose the colours myself.</p>
-        <p>Look at the little white building on the water’s edge. Somewhere along the way it’s acquired rather grander neighbours. Even the mountain has changed shape. These are two separate AI-assisted studies, and neither is a faithful tracing. Open either drawing to look more closely.</p>
+        <p>Look at the little white building on the water’s edge. Somewhere along the way it’s acquired rather grander neighbours. Even the mountain has changed shape. These are two separate AI-assisted studies, and neither is a faithful tracing. Open either drawing to look more closely. There’s also a <a href="#mix">separate sheet with a mixing guide</a> below.</p>
       </div>
       <div class="studies">
         <figure>
@@ -191,6 +202,22 @@
           <div id="pans" role="group" aria-label="Paint numbers"></div>
           <output aria-live="polite" aria-atomic="true"></output>
           <small>Screen colours are approximate. Try a wash on a scrap of your paper and let it dry before you compare.</small>
+        </section>
+        <section id="mix" hidden aria-labelledby="mix-heading">
+          <h2 id="mix-heading">How do I mix number 25?</h2>
+          <p>On this sheet, 25 is the turquoise of the lake. In my tin, 25 is Yellow Ochre. So which pans do I actually need?</p>
+          <a href="images/watercolour/annecy-guide.webp"><img src="images/watercolour/annecy-guide.webp" width="1402" height="1122" loading="lazy" alt="Open the full Lake Annecy worksheet with numbered hillside and lake, reference photograph, sample painting and colour key"></a>
+          <small>Open the sheet to zoom in. This AI-assisted version has its own numbering, separate from the earlier drawing. Its key lists 27 colours despite the heading. Where a mark is unclear, use the nearest patch in the sample painting.</small>
+          <div class="mix-card">
+            <label for="target"><strong>Colour on this sheet</strong></label>
+            <select id="target"></select>
+            <div id="recipe" aria-live="polite"></div>
+            <label for="water">Water on the brush</label>
+            <input id="water" type="range" min="0" max="100" value="40">
+            <div class="samples"><span>Sheet colour</span><span>Trial wash</span></div>
+            <small>Move the slider to see how white paper shows through a thinner wash. The screen colours are approximate. Try the mix on a scrap and compare it once dry.</small>
+          </div>
+          <p>These are starting points for my Fuumuui tin. I’ve used Cobalt Sky Blue in place of Cerulean Blue and Payne’s Grey for Neutral Tint. For the lake, try one sideways stroke and leave a sliver of white paper beneath the house.</p>
         </section>
         <script>
           (() => {
@@ -270,6 +297,66 @@
             select(21);
             showPaints();
             tin.hidden = false;
+            // Worksheet name, approximate colour, base pan, optional tint pan, water.
+            const recipes = [
+              ['Sky Blue (Pale)','badbed',13,0,85],
+              ['Sky Blue','92c2e6',13,0,55],
+              ['Grey Blue','afc5d0',13,35,65],
+              ['Light Warm Grey','c5c2b9',15,29,80],
+              ['Warm Grey','aaa89b',15,29,55],
+              ['Rock Beige','ebe2c7',25,0,85],
+              ['Rock Ochre','d7c39c',25,29,60],
+              ['Sage Green','a9b77a',21,0,65],
+              ['Light Olive Green','bdce87',24,2,60],
+              ['Leaf Green','90b358',21,2,30],
+              ['Mid Green','79a04c',21,0,30],
+              ['Deep Green','47713e',21,17,15],
+              ['Pine Green','395f38',22,17,20],
+              ['Dark Pine Green','30523b',22,18,5],
+              ['Yellow Green','c5cf65',19,0,45],
+              ['Bright Olive','b9b645',24,3,25],
+              ['Tree Trunk Brown','ba9659',29,15,35],
+              ['Terracotta (Roof)','c37b42',27,25,25],
+              ['Warm Beige (Walls)','e3d8ba',25,29,80],
+              ['Soft Cream','f1ebd4',25,0,95],
+              ['Cool Grey (Shadows)','d4d6d6',35,15,85],
+              ['Stone Grey (Shore)','dbe9e7',35,23,90],
+              ['Taupe (Shore Warm)','c0dfe0',31,15,80],
+              ['Water Turquoise (Pale)','a1d5d9',13,23,70],
+              ['Water Turquoise','63b4b8',13,23,35],
+              ['Water Teal','449a9b',23,16,25],
+              ['Water Deep Teal','32777b',23,17,10]
+            ];
+            const mix = document.getElementById('mix');
+            const target = mix.querySelector('select');
+            const water = mix.querySelector('input');
+            const recipe = mix.querySelector('#recipe');
+            recipes.forEach(([name], i) => target.add(new Option((i + 1) + ' · ' + name, i)));
+            const panName = n => 'pan ' + n + ' · ' + paints[n - 1][0];
+            function wash() {
+              mix.style.setProperty('--water', water.value / 100);
+              water.setAttribute('aria-valuetext', water.value + '% dilution preview');
+            }
+            function choose() {
+              const [, colour, base, tint, dilution] = recipes[target.selectedIndex];
+              recipe.textContent = 'Start with ' + panName(base) +
+                (tint ? '. Add a touch of ' + panName(tint) : ' and clean water') + '.';
+              if (target.selectedIndex === 22) recipe.textContent += ' The printed swatch looks blue. This mix follows the warm taupe label.';
+              mix.style.setProperty('--sample', '#' + colour);
+              const rgb = n => paints[n - 1][1].match(/../g).map(x => parseInt(x, 16));
+              const first = rgb(base), second = rgb(tint || base);
+              const blend = amount => 'rgb(' + first.map((v,i) => Math.round(v + (second[i]-v)*amount)).join(',') + ')';
+              mix.style.setProperty('--base', blend(.15));
+              mix.style.setProperty('--blend', blend(.4));
+              water.value = dilution;
+              wash();
+            }
+            target.selectedIndex = 24;
+            target.addEventListener('change', choose);
+            water.addEventListener('input', wash);
+            choose();
+            mix.hidden = false;
+
           })();
         </script>
         <p>It’s quite possible to spend ages working out which of three greens to use for a tree you could happily have left out in the first place. So here’s a smaller experiment.</p>
