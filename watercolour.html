@@ -126,6 +126,10 @@
     #mix select,#mix input{display:block;width:100%;accent-color:#236c70}
     #mix select{padding:.6rem;background:white;color:#213c46;border:1px solid #67868a;border-radius:9px;font-size:1rem}
     #recipe{margin:1rem 0}
+    .sheet-lookup{margin:.6rem 0}
+    .sheet-lookup summary{cursor:pointer;padding:.45rem 0;text-decoration:underline}
+    #recipe .ingredient{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;margin:.4rem 0;border-radius:10px;background:white;color:#213c46;font-size:1rem}
+    #recipe .ingredient:before{content:"";flex:0 0 1.6rem;height:1.6rem;border-radius:50%;background:var(--paint);border:1px solid #0002}
     #mix input{height:32px}
     #mix .samples{display:flex;gap:12px;margin:1rem 0;font-size:.95rem}
     #mix .samples span{flex:1}
@@ -194,23 +198,28 @@
       </div>
       <div class="copy">
         <h2>Thirty-six colours and a pencil</h2>
-        <p>I numbered the colours in my Fuumuui travel set from 1 to 36. That way, when I come back to a different photograph, 21 will still be Sap Green. In the numbered drawing you can see 19, 20 and 21 amongst the trees. In my tin that gives me Yellow Green, Permanent Green and Sap Green.</p>
+        <p>I numbered the pans in my Fuumuui travel set from 1 to 36. Wherever we paint next, Pan 21 will still be Sap Green. The drawings have their own keys, so I’ll use colour names for mixes and label the pans you need.</p>
         <section id="tin" hidden aria-labelledby="tin-title">
           <h3 id="tin-title">My Fuumuui travel palette</h3>
-          <p>Choose a number to see the paint and a mixing idea. The colours follow the rows on my card.</p>
-          <label><input type="checkbox" id="lake-only"> Show only the three colours for Lake Annecy</label>
+          <p>Choose a pan to see the paint and a mixing idea. The colours follow the rows on my card.</p>
+          <label><input type="checkbox" id="lake-only"> Show only the three pans for the postcard exercise</label>
           <div id="pans" role="group" aria-label="Paint numbers"></div>
           <output aria-live="polite" aria-atomic="true"></output>
           <small>Screen colours are approximate. Try a wash on a scrap of your paper and let it dry before you compare.</small>
         </section>
         <section id="mix" hidden aria-labelledby="mix-heading">
-          <h2 id="mix-heading">How do I mix number 25?</h2>
-          <p>On this sheet, 25 is the turquoise of the lake. In my tin, 25 is Yellow Ochre. So which pans do I actually need?</p>
+          <h2 id="mix-heading">Mixing the colours of Lake Annecy</h2>
+          <p>Choose a colour by name, or look up a number from the sheet below. For the turquoise water marked 25, I reach for two pans, Cobalt Sky Blue and Viridian.</p>
           <a href="images/watercolour/annecy-guide.webp"><img src="images/watercolour/annecy-guide.webp" width="1402" height="1122" loading="lazy" alt="Open the full Lake Annecy worksheet with numbered hillside and lake, reference photograph, sample painting and colour key"></a>
           <small>Open the sheet to zoom in. This AI-assisted version has its own numbering, separate from the earlier drawing. Its key lists 27 colours despite the heading. Where a mark is unclear, use the nearest patch in the sample painting.</small>
           <div class="mix-card">
-            <label for="target"><strong>Colour on this sheet</strong></label>
+            <label for="target"><strong>Colour to mix</strong></label>
             <select id="target"></select>
+            <details class="sheet-lookup">
+              <summary>Using a printed sheet?</summary>
+              <label for="sheet-ref">Number on the sheet above</label>
+              <select id="sheet-ref"></select>
+            </details>
             <div id="recipe" aria-live="polite"></div>
             <label for="water">Water on the brush</label>
             <input id="water" type="range" min="0" max="100" value="40">
@@ -219,68 +228,35 @@
           </div>
           <p>These are starting points for my Fuumuui tin. I’ve used Cobalt Sky Blue in place of Cerulean Blue and Payne’s Grey for Neutral Tint. For the lake, try one sideways stroke and leave a sliver of white paper beneath the house.</p>
         </section>
+        <script src="scripts/watercolours.js"></script>
         <script>
           (() => {
-            const paints = [["White", "fffef5", "Leave the paper bare for bright reflections. Try a dab of white in 14 for a softer, milkier blue."],
-              ["Lemon Yellow", "f7e43a", "Add a trace of 13 for the fresh green of new leaves."],
-              ["Gamboge", "f6b823", "Warm a patch of late afternoon sky with a thin wash, then touch in 4 along the horizon."],
-              ["Orange", "f48924", "For a tiled roof in sunlight, soften the orange with a little 14."],
-              ["Orange Red", "ed5925", "Try a narrow stroke for the buoy. Add 25 to take the edge off the red."],
-              ["Cadmium Red", "e53829", "Mix with 3 for a warm red that stands out against a blue lake."],
-              ["Permanent Red", "ca253d", "Add a touch of 21 for the shaded side of a red door."],
-              ["Rose Red", "df4067", "Float a little rose into a damp wash of 13 for evening clouds."],
-              ["Magenta", "bd236b", "Mix with 15 to explore violets for the distant hills."],
-              ["Deep Magenta", "8d2055", "Try a small amount in 18 for a deep plum shadow."],
-              ["Lavender Purple", "9984c5", "Dilute for mist over the ridge. Add a little 14 for the next ridge forward."],
-              ["Purple", "693c99", "Touch 25 into a puddle of purple for a quieter rock shadow."],
-              ["Cobalt Sky Blue", "64bce4", "Start at the top of the sky and add clean water as you approach the ridge."],
-              ["Cobalt Blue", "3079c1", "Mix with a little 29 for a soft grey beneath a cloud."],
-              ["Ultramarine Deep", "344ca4", "Try equal brushfuls of blue and 29, then vary the balance for cool and warm stone."],
-              ["Ocean Blue", "078eca", "Add a touch of 21 for the lake. Pull the brush sideways and leave slivers of paper showing."],
-              ["Prussian Blue", "174a73", "Add a tiny amount to 24 for dark pines near the shore."],
-              ["Indigo", "28395d", "Mix with 30 for the darkest gaps between trees."],
-              ["Yellow Green", "9ec741", "Dab onto the sunlit edge of a tree while a wash of 21 is still damp."],
-              ["Permanent Green", "299650", "Try a little 25 in the green to soften a bright bank of grass."],
-              ["Sap Green", "659039", "Lay in the hillside as one shape. While it’s damp, touch in 16 along the water’s edge."],
-              ["Hooker’s Green", "246047", "Mix with 29 for the shaded underside of a canopy."],
-              ["Viridian", "138878", "Dilute with plenty of water and add 13 for the shallows near the shore."],
-              ["Olive Green", "798239", "Warm with 3 for dry grass on the hillside."],
-              ["Yellow Ochre", "d7a243", "Add a little 29 for sunlit stone on the lakeside house."],
-              ["Indian Red", "a34e43", "Mix with 15 for the cool side of a brick wall."],
-              ["Light Red", "c76747", "Thin with water for pale terracotta. Add 30 beneath the eaves."],
-              ["Bright Red", "db4030", "Try one small accent against a wash of 23. Mix the two separately to find a muted brown."],
-              ["Burnt Sienna", "ae562e", "Drop a little into 15 for broken grey reflections beneath the rocks."],
-              ["Burnt Umber", "704531", "Add 18 for dark tree trunks. Let a few strokes run into the wet foliage."],
-              ["Raw Umber", "897045", "Try a wash with 14 for weathered timber along the shore."],
-              ["Raw Ochre", "c08c39", "Add a little 24 for a strip of dry reeds beside the lake."],
-              ["Slate Grey", "888997", "Tint with 13 for distant rock faces seen through haze."],
-              ["Van Dyck Brown", "49362f", "Mix with 21 for deep shadows where the trees meet the bank."],
-              ["Payne’s Grey", "405063", "Use a watery wash for cloud shadows. Add 15 for a cooler storm cloud."],
-              ["Ivory Black", "28272b", "Try the two paddleboarders with a fine brush. Compare with a dark mix of 15 and 30."]];
+            const {pans: palette, label, annecy: recipes} = window.Watercolours;
             const tin = document.getElementById('tin');
             const pans = tin.querySelector('#pans');
             const filter = tin.querySelector('input');
             const note = tin.querySelector('output');
             const lake = [13, 16, 21];
             function select(number) {
-              const [name, colour, tip] = paints[number - 1];
+              const {hex: colour, tip} = palette[number];
               for (const pan of pans.children) {
                 pan.setAttribute('aria-pressed', String(Number(pan.value) === number));
               }
               note.style.setProperty('--paint', '#' + colour);
               const title = document.createElement('strong');
-              title.textContent = number + ' · ' + name;
+              title.textContent = label(number);
               const wash = document.createElement('span');
               wash.className = 'wash';
-              const advice = tip.replace(/\b[0-9]+\b/g, n => n + ' (' + paints[n - 1][0] + ')');
+              const advice = tip.replace(/\b[0-9]+\b/g, n => label(n));
               note.replaceChildren(title, wash, advice);
             }
-            paints.forEach(([name, colour], index) => {
-              const number = index + 1;
+            Object.keys(palette).forEach(id => {
+              const number = Number(id);
+              const colour = palette[id].hex;
               const pan = document.createElement('button');
               pan.type = 'button';
               pan.value = number;
-              pan.title = number + ' · ' + name;
+              pan.title = label(number);
               pan.setAttribute('aria-label', pan.title);
               pan.style.setProperty('--paint', '#' + colour);
               pan.appendChild(document.createElement('span')).textContent = number;
@@ -297,53 +273,38 @@
             select(21);
             showPaints();
             tin.hidden = false;
-            // Worksheet name, approximate colour, base pan, optional tint pan, water.
-            const recipes = [
-              ['Sky Blue (Pale)','badbed',13,0,85],
-              ['Sky Blue','92c2e6',13,0,55],
-              ['Grey Blue','afc5d0',13,35,65],
-              ['Light Warm Grey','c5c2b9',15,29,80],
-              ['Warm Grey','aaa89b',15,29,55],
-              ['Rock Beige','ebe2c7',25,0,85],
-              ['Rock Ochre','d7c39c',25,29,60],
-              ['Sage Green','a9b77a',21,0,65],
-              ['Light Olive Green','bdce87',24,2,60],
-              ['Leaf Green','90b358',21,2,30],
-              ['Mid Green','79a04c',21,0,30],
-              ['Deep Green','47713e',21,17,15],
-              ['Pine Green','395f38',22,17,20],
-              ['Dark Pine Green','30523b',22,18,5],
-              ['Yellow Green','c5cf65',19,0,45],
-              ['Bright Olive','b9b645',24,3,25],
-              ['Tree Trunk Brown','ba9659',29,15,35],
-              ['Terracotta (Roof)','c37b42',27,25,25],
-              ['Warm Beige (Walls)','e3d8ba',25,29,80],
-              ['Soft Cream','f1ebd4',25,0,95],
-              ['Cool Grey (Shadows)','d4d6d6',35,15,85],
-              ['Stone Grey (Shore)','dbe9e7',35,23,90],
-              ['Taupe (Shore Warm)','c0dfe0',31,15,80],
-              ['Water Turquoise (Pale)','a1d5d9',13,23,70],
-              ['Water Turquoise','63b4b8',13,23,35],
-              ['Water Teal','449a9b',23,16,25],
-              ['Water Deep Teal','32777b',23,17,10]
-            ];
             const mix = document.getElementById('mix');
-            const target = mix.querySelector('select');
+            const target = mix.querySelector('#target');
             const water = mix.querySelector('input');
             const recipe = mix.querySelector('#recipe');
-            recipes.forEach(([name], i) => target.add(new Option((i + 1) + ' · ' + name, i)));
-            const panName = n => 'pan ' + n + ' · ' + paints[n - 1][0];
+            const sheet = mix.querySelector('#sheet-ref');
+            recipes.forEach(({name, sheet: ref}) => {
+              target.add(new Option(name, name));
+              sheet.add(new Option('Sheet ' + ref + ' · ' + name, name));
+            });
+            function ingredient(action, id) {
+              const row = document.createElement('div');
+              row.className = 'ingredient';
+              row.style.setProperty('--paint', '#' + palette[id].hex);
+              row.textContent = action + ' ' + label(id);
+              recipe.appendChild(row);
+            }
             function wash() {
               mix.style.setProperty('--water', water.value / 100);
               water.setAttribute('aria-valuetext', water.value + '% dilution preview');
             }
             function choose() {
-              const [, colour, base, tint, dilution] = recipes[target.selectedIndex];
-              recipe.textContent = 'Start with ' + panName(base) +
-                (tint ? '. Add a touch of ' + panName(tint) : ' and clean water') + '.';
-              if (target.selectedIndex === 22) recipe.textContent += ' The printed swatch looks blue. This mix follows the warm taupe label.';
+              const {hex: colour, base, tint, water: dilution, sheet: ref} =
+                recipes.find(item => item.name === target.value);
+              sheet.value = target.value;
+              recipe.replaceChildren();
+              ingredient('Start with', base);
+              if (tint) ingredient('Add a touch of', tint);
+              recipe.append(dilution >= 70 ? 'Use plenty of water.' :
+                dilution >= 40 ? 'Try a light wash.' : 'Keep the wash fairly strong.');
+              if (ref === 23) recipe.append(' The printed swatch looks blue. This mix follows the warm taupe label.');
               mix.style.setProperty('--sample', '#' + colour);
-              const rgb = n => paints[n - 1][1].match(/../g).map(x => parseInt(x, 16));
+              const rgb = n => palette[n].hex.match(/../g).map(x => parseInt(x, 16));
               const first = rgb(base), second = rgb(tint || base);
               const blend = amount => 'rgb(' + first.map((v,i) => Math.round(v + (second[i]-v)*amount)).join(',') + ')';
               mix.style.setProperty('--base', blend(.15));
@@ -351,11 +312,20 @@
               water.value = dilution;
               wash();
             }
-            target.selectedIndex = 24;
+            target.value = 'Water Turquoise';
+            sheet.addEventListener('change', () => {
+              target.value = sheet.value;
+              choose();
+            });
             target.addEventListener('change', choose);
             water.addEventListener('input', wash);
             choose();
             mix.hidden = false;
+            document.addEventListener('DOMContentLoaded', () => {
+              document.querySelectorAll('[data-pan]').forEach(el => {
+                el.textContent = label(el.dataset.pan);
+              });
+            });
 
           })();
         </script>
@@ -363,7 +333,7 @@
         <aside class="exercise" aria-labelledby="exercise">
           <h2 id="exercise">A lake in three colours</h2>
           <p>Draw a rectangle about the size of a postcard. Look back at the photograph and put in just two lines, the ridge and the water’s edge. Leave a tiny patch of paper white for the house.</p>
-          <p>Try a pale wash of <strong>13 · Cobalt Sky Blue</strong> above the ridge. Once it’s dry, use <strong>21 · Sap Green</strong> for the whole hillside. Mix a little of that green into <strong>16 · Ocean Blue</strong> and take the brush sideways across the lake, leaving a few gaps for the light.</p>
+          <p>Try a pale wash of <strong data-pan="13">Pan 13 · Cobalt Sky Blue</strong> above the ridge. Once it’s dry, use <strong data-pan="21">Pan 21 · Sap Green</strong> for the whole hillside. Mix a little of that green into <strong data-pan="16">Pan 16 · Ocean Blue</strong> and take the brush sideways across the lake, leaving a few gaps for the light.</p>
           <p>Let it dry. Now put two tiny pencil marks on the water to the right of the house. Would you keep them?</p>
         </aside>
         <p>I started with a photograph and quite a firm opinion about those two paddleboarders. I’m rather less sure now.</p>
